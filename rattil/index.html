@@ -205,7 +205,7 @@ section{padding:100px 0;position:relative}
 .extra p{color:var(--muted);font-size:.95rem}
 
 /* نموذج الطلب */
-.order{background:linear-gradient(160deg,var(--em-800),var(--em-900));color:#fff}
+.order{z-index:3;background:linear-gradient(160deg,var(--em-800),var(--em-900));color:#fff}
 .order-box{display:grid;grid-template-columns:.9fr 1.1fr;gap:34px;background:rgba(255,255,255,.04);border:1px solid rgba(226,194,122,.3);border-radius:30px;padding:40px;backdrop-filter:blur(4px)}
 .summary h3{font-family:'Reem Kufi',sans-serif;font-size:1.7rem;color:var(--gold-2);margin-bottom:16px}
 .sum-card{background:rgba(255,255,255,.06);border-radius:20px;padding:22px;border:1px solid rgba(255,255,255,.1)}
@@ -230,6 +230,27 @@ form{display:grid;gap:16px}
 .form-err{color:#ffd28a;font-weight:700;min-height:1.4em;font-size:.95rem}
 .send{font-size:1.15rem;padding:16px}
 .send svg{width:24px;height:24px}
+
+
+/* اختيار الوقت */
+.tp{position:relative}
+.tp-btn{width:100%;display:flex;align-items:center;gap:10px;font-family:inherit;font-size:1rem;padding:13px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;text-align:right}
+.tp-btn svg{width:22px;height:22px;color:var(--gold-2);flex:none}
+.tp-btn.empty span{color:#8fb0a3}
+.tp.open .tp-btn{border-color:var(--gold)}
+.tp-panel{position:absolute;bottom:calc(100% + 8px);left:0;right:0;min-width:270px;z-index:20;background:#fffdf7;color:var(--ink);border-radius:20px;padding:18px;box-shadow:0 24px 50px -16px rgba(0,0,0,.5);border:1px solid var(--gold-soft);display:none}
+.tp.open .tp-panel{display:block}
+.tp-clock{position:relative;width:220px;height:220px;margin:0 auto 12px;border-radius:50%;background:radial-gradient(circle,#fff 55%,var(--cream-2));border:2px solid var(--gold-soft)}
+.tp-clock::after{content:"";position:absolute;top:50%;left:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--em-700)}
+.tp-hand{position:absolute;top:50%;left:50%;width:3px;height:72px;margin-left:-1.5px;background:var(--em-700);transform-origin:50% 0;border-radius:2px;transition:transform .3s;display:none}
+.tp-h{position:absolute;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;border:0;background:none;font-family:inherit;font-weight:700;font-size:1.05rem;color:var(--em-800);cursor:pointer;z-index:1}
+.tp-h:hover{background:var(--cream-2)}
+.tp-h.on{background:var(--em-700);color:#fff}
+.tp-title{font-weight:700;color:var(--em-800);font-size:.9rem;margin-bottom:6px}
+.tp-row{display:flex;gap:8px;margin-bottom:12px}
+.tp-row button{flex:1;border:1px solid #e6dbc0;background:#fff;color:var(--em-800);font-family:inherit;font-weight:700;padding:8px 4px;border-radius:10px;cursor:pointer}
+.tp-row button.on{background:var(--gold);border-color:var(--gold);color:var(--em-900)}
+.tp-ok{width:100%;padding:10px}
 
 /* الأسئلة الشائعة */
 .faq{max-width:860px;margin:auto;display:grid;gap:14px}
@@ -721,13 +742,20 @@ footer nav a:hover{color:var(--gold-2)}
             <input id="age" type="text" inputmode="numeric" placeholder="مثال: ١٠ سنوات">
           </div>
           <div class="field">
-            <label for="time">الوقت المناسب</label>
-            <select id="time">
-              <option>صباحاً</option>
-              <option>بعد الظهر</option>
-              <option selected>مساءً</option>
-              <option>مرن</option>
-            </select>
+            <label for="tpBtn">الوقت المناسب</label>
+            <div class="tp" id="tp">
+              <button type="button" class="tp-btn" id="tpBtn" aria-haspopup="true" aria-expanded="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                <span id="tpVal">اختر الوقت</span>
+              </button>
+              <div class="tp-panel" id="tpPanel" role="dialog" aria-label="اختيار الوقت">
+                <div class="tp-clock" id="tpClock"></div>
+                <div class="tp-title">الدقائق</div>
+                <div class="tp-row" id="tpM"></div>
+                <div class="tp-row" id="tpP"></div>
+                <button type="button" class="btn btn-gold tp-ok" id="tpOk">تم</button>
+              </div>
+            </div>
           </div>
         </div>
         <div class="field">
@@ -825,7 +853,7 @@ footer nav a:hover{color:var(--gold-2)}
     try{
       fetch('/', { method:'POST', keepalive:true,
         headers:{'Content-Type':'application/x-www-form-urlencoded'},
-        body:new URLSearchParams(data).toString() });
+        body:new URLSearchParams(data).toString() }).catch(function(){});
     }catch(e){}
   }
   function waLink(text){ return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(text); }
@@ -919,6 +947,54 @@ footer nav a:hover{color:var(--gold-2)}
   }
   window.addEventListener('resize', movePill);
 
+
+  /* اختيار الوقت */
+  var T = { h:null, m:0, p:'pm' };
+  var tp = document.getElementById('tp'), tpBtn = document.getElementById('tpBtn'), tpVal = document.getElementById('tpVal');
+  var clock = document.getElementById('tpClock');
+  var hand = document.createElement('i'); hand.className = 'tp-hand'; clock.appendChild(hand);
+  for(var h=1; h<=12; h++){
+    var a = (h/12)*2*Math.PI, b = document.createElement('button');
+    b.type = 'button'; b.className = 'tp-h'; b.textContent = ar(h); b.dataset.h = h;
+    b.style.left = (50 + 40*Math.sin(a)) + '%'; b.style.top = (50 - 40*Math.cos(a)) + '%';
+    b.addEventListener('click', function(){ T.h = +this.dataset.h; drawTime(); });
+    clock.appendChild(b);
+  }
+  [0,15,30,45].forEach(function(m){
+    var b = document.createElement('button'); b.type='button'; b.dataset.m=m; b.textContent = ar(m<10?'0'+m:m);
+    b.addEventListener('click', function(){ T.m = m; drawTime(); });
+    document.getElementById('tpM').appendChild(b);
+  });
+  [['am','صباحاً'],['pm','مساءً']].forEach(function(x){
+    var b = document.createElement('button'); b.type='button'; b.dataset.p=x[0]; b.textContent = x[1];
+    b.addEventListener('click', function(){ T.p = x[0]; drawTime(); });
+    document.getElementById('tpP').appendChild(b);
+  });
+  function timeText(){
+    if(T.h===null) return '';
+    var period = T.p==='am' ? (T.h===12 ? 'منتصف الليل' : 'صباحاً') : (T.h===12 ? 'ظهراً' : 'مساءً');
+    return ar(T.h) + ':' + ar(T.m<10 ? '0'+T.m : T.m) + ' ' + period;
+  }
+  function drawTime(){
+    clock.querySelectorAll('.tp-h').forEach(function(b){ b.classList.toggle('on', +b.dataset.h===T.h); });
+    document.querySelectorAll('#tpM button').forEach(function(b){ b.classList.toggle('on', +b.dataset.m===T.m); });
+    document.querySelectorAll('#tpP button').forEach(function(b){ b.classList.toggle('on', b.dataset.p===T.p); });
+    if(T.h!==null){ hand.style.display='block'; hand.style.transform = 'rotate(' + (180 + (T.h%12)*30 + T.m/2) + 'deg)'; }
+    tpVal.textContent = timeText() || 'اختر الوقت';
+    tpBtn.classList.toggle('empty', T.h===null);
+  }
+  function setOpen(o){ tp.classList.toggle('open', o); tpBtn.setAttribute('aria-expanded', o); }
+  tpBtn.addEventListener('click', function(){
+    setOpen(!tp.classList.contains('open'));
+    if(tp.classList.contains('open')){
+      var top = document.getElementById('tpPanel').getBoundingClientRect().top;
+      if(top < 90) window.scrollBy({ top: top - 90, behavior:'smooth' });
+    }
+  });
+  document.getElementById('tpOk').addEventListener('click', function(){ setOpen(false); });
+  document.addEventListener('click', function(e){ if(!tp.contains(e.target)) setOpen(false); });
+  drawTime();
+
   /* إرسال الطلب */
   document.getElementById('orderForm').addEventListener('submit', function(e){
     e.preventDefault();
@@ -936,7 +1012,7 @@ footer nav a:hover{color:var(--gold-2)}
       'السعر: ' + money(priceOf(p)) + ' ريال',
       'الحصص: ' + perWeekLabel(p.perWeek) + '، ' + ar(p.minutes) + ' دقيقة',
       'الاشتراك لـ: ' + document.getElementById('who').value,
-      'الوقت المناسب: ' + document.getElementById('time').value
+      'الوقت المناسب: ' + (timeText() || 'غير محدد')
     ];
     if(name) lines.push('الاسم: ' + name);
     if(age) lines.push('عمر الطالب: ' + age);
@@ -944,7 +1020,7 @@ footer nav a:hover{color:var(--gold-2)}
     track('orders', {
       plan:p.name, cycle:(state.cycle==='monthly' ? 'شهري' : 'سنوي'), price:priceOf(p),
       sessions:perWeekLabel(p.perWeek) + '، ' + ar(p.minutes) + ' دقيقة',
-      who:document.getElementById('who').value, time:document.getElementById('time').value,
+      who:document.getElementById('who').value, time:(timeText() || 'غير محدد'),
       name:name, age:age, notes:notes });
     window.open(waLink(lines.join('\n')), '_blank');
   });
