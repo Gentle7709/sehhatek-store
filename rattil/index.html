@@ -848,7 +848,13 @@ footer nav a:hover{color:var(--gold-2)}
   var WA = '966531489270';
   var AR = '٠١٢٣٤٥٦٧٨٩';
   function ar(n){ return String(n).replace(/\d/g,function(d){return AR[d];}); }
+  var SHEET_URL = '';
   function track(form, data){
+    if(SHEET_URL){
+      var d = {}; for(var k in data) d[k] = data[k];
+      d.type = form==='clicks' ? 'click' : 'order';
+      try{ fetch(SHEET_URL, { method:'POST', mode:'no-cors', keepalive:true, body:new URLSearchParams(d) }).catch(function(){}); }catch(e){}
+    }
     data['form-name'] = form;
     try{
       fetch('/', { method:'POST', keepalive:true,
