@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>منصة رتّل | تحفيظ القرآن الكريم</title>
+<meta name="description" content="منصة رتّل لتحفيظ القرآن الكريم وتعليم التجويد بحصص فردية لجميع الأعمار مع معلم حافظ لكتاب الله كاملاً.">
+<meta name="theme-color" content="#0b3d2e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b3d2e'/%3E%3Cg fill='none' stroke='%23d4af5a' stroke-width='5'%3E%3Crect x='28' y='28' width='44' height='44'/%3E%3Crect x='28' y='28' width='44' height='44' transform='rotate(45 50 50)'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Reem+Kufi:wght@500;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --em-900:#072a20; --em-800:#0b3d2e; --em-700:#0f4c3a; --em-600:#14614a; --em-500:#1b7a5c;
+  --gold:#c9a14a; --gold-2:#e2c27a; --gold-soft:#f3e6c4;
+  --cream:#faf6ec; --cream-2:#f3ecdb; --ink:#1f2a25; --muted:#5d6b64;
+  --wa:#25d366;
+  --r:20px;
+  --shadow:0 18px 40px -18px rgba(7,42,32,.35);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Tajawal',sans-serif;background:var(--cream);color:var(--ink);line-height:1.8;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img,svg{display:block}
+.container{width:min(1180px,92%);margin-inline:auto}
+.amiri{font-family:'Amiri',serif}
+.kufi{font-family:'Reem Kufi',sans-serif}
+
+/* نقش إسلامي */
+.pattern{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23c9a14a' stroke-opacity='.18' stroke-width='1'%3E%3Crect x='22' y='22' width='36' height='36'/%3E%3Crect x='22' y='22' width='36' height='36' transform='rotate(45 40 40)'/%3E%3Ccircle cx='40' cy='40' r='9'/%3E%3Cpath d='M0 0L22 22M80 0L58 22M0 80L22 58M80 80L58 58'/%3E%3C/g%3E%3C/svg%3E");
+}
+.pattern-light{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%230f4c3a' stroke-opacity='.07' stroke-width='1'%3E%3Crect x='22' y='22' width='36' height='36'/%3E%3Crect x='22' y='22' width='36' height='36' transform='rotate(45 40 40)'/%3E%3Ccircle cx='40' cy='40' r='9'/%3E%3Cpath d='M0 0L22 22M80 0L58 22M0 80L22 58M80 80L58 58'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* الشريط العلوي */
+header{position:fixed;inset-inline:0;top:0;z-index:50;transition:.3s}
+header.scrolled{background:rgba(7,42,32,.92);backdrop-filter:blur(10px);box-shadow:0 6px 24px rgba(0,0,0,.18)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:78px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff}
+.brand-mark{width:44px;height:44px}
+.brand b{font-family:'Reem Kufi',sans-serif;font-size:1.7rem;color:var(--gold-2);line-height:1}
+.brand small{display:block;font-size:.72rem;color:#cfe3da;letter-spacing:.3px}
+.nav ul{display:flex;gap:26px;list-style:none}
+.nav ul a{color:#e7f1ec;font-weight:500;font-size:.98rem;position:relative;padding:4px 0}
+.nav ul a::after{content:"";position:absolute;bottom:-2px;right:0;width:0;height:2px;background:var(--gold);transition:.3s}
+.nav ul a:hover::after{width:100%}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font-family:inherit;font-weight:700;border-radius:999px;padding:13px 26px;font-size:1rem;transition:.25s}
+.btn-gold{background:linear-gradient(135deg,var(--gold-2),var(--gold));color:var(--em-900);box-shadow:0 10px 24px -10px rgba(201,161,74,.8)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 14px 28px -10px rgba(201,161,74,.9)}
+.btn-ghost{background:transparent;color:#fff;border:1.5px solid rgba(226,194,122,.7)}
+.btn-ghost:hover{background:rgba(226,194,122,.12)}
+.btn-em{background:var(--em-700);color:#fff}
+.btn-em:hover{background:var(--em-600)}
+.btn-wa{background:var(--wa);color:#fff;box-shadow:0 12px 26px -12px rgba(37,211,102,.9)}
+.btn-wa:hover{filter:brightness(1.05);transform:translateY(-2px)}
+.menu-btn{display:none;background:none;border:0;color:#fff;cursor:pointer}
+.nav-cta{padding:10px 20px;font-size:.92rem}
+
+/* الواجهة */
+.hero{position:relative;background:radial-gradient(1200px 600px at 80% 10%,var(--em-600),transparent 60%),linear-gradient(160deg,var(--em-800),var(--em-900));color:#fff;padding:140px 0 120px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;opacity:1}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:8px;background:rgba(226,194,122,.12);border:1px solid rgba(226,194,122,.35);color:var(--gold-2);padding:6px 16px;border-radius:999px;font-size:.9rem;font-weight:500}
+.hero h1{font-family:'Reem Kufi',sans-serif;font-size:clamp(3.6rem,9vw,6.4rem);line-height:1.1;margin:18px 0 6px;background:linear-gradient(180deg,#fff 30%,var(--gold-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{font-size:clamp(1.1rem,2.2vw,1.35rem);color:#d8e8e1;max-width:560px}
+.aya{font-family:'Amiri',serif;font-size:clamp(1.6rem,3.4vw,2.3rem);color:var(--gold-2);margin:22px 0 4px}
+.aya-ref{font-size:.85rem;color:#a9c4b8}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.hero-points{display:flex;flex-wrap:wrap;gap:22px;margin-top:34px;color:#cfe3da;font-size:.95rem}
+.hero-points span{display:flex;align-items:center;gap:8px}
+.hero-points i{width:8px;height:8px;background:var(--gold);transform:rotate(45deg);display:inline-block}
+.hero-art{position:relative;max-width:440px;margin-inline:auto;width:100%}
+.hero-art svg{width:100%;height:auto;filter:drop-shadow(0 30px 40px rgba(0,0,0,.35))}
+.float{animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px)}}
+.swing{transform-origin:50% 0;animation:swing 5s ease-in-out infinite}
+@keyframes swing{50%{transform:rotate(3deg)}}
+.glow{animation:glow 3s ease-in-out infinite}
+@keyframes glow{50%{opacity:.45}}
+.hero-wave{position:absolute;bottom:-1px;inset-inline:0;width:100%;height:80px}
+
+/* عناوين الأقسام */
+section{padding:100px 0;position:relative}
+.sec-head{text-align:center;max-width:720px;margin:0 auto 56px}
+.ornament{display:flex;align-items:center;justify-content:center;gap:12px;color:var(--gold);margin-bottom:10px}
+.ornament::before,.ornament::after{content:"";height:1px;width:60px;background:linear-gradient(90deg,transparent,var(--gold))}
+.ornament::after{transform:scaleX(-1)}
+.sec-head h2{font-family:'Reem Kufi',sans-serif;font-size:clamp(2rem,4.4vw,2.8rem);color:var(--em-800);line-height:1.35}
+.sec-head p{color:var(--muted);font-size:1.1rem;margin-top:10px}
+.sec-head.dark h2{color:#fff}
+.sec-head.dark p{color:#c3d8cf}
+
+/* الحديث */
+.hadith{background:var(--cream-2);padding:60px 0;text-align:center}
+.hadith-box{position:relative;max-width:820px;margin:auto;padding:40px 30px;border:1.5px solid rgba(201,161,74,.5);border-radius:28px;background:#fffdf7}
+.hadith-box::before,.hadith-box::after{content:"✦";position:absolute;top:50%;transform:translateY(-50%);color:var(--gold);font-size:1.4rem;background:var(--cream-2);padding:6px}
+.hadith-box::before{right:-18px}.hadith-box::after{left:-18px}
+.hadith-box q{font-family:'Amiri',serif;font-size:clamp(1.6rem,3.6vw,2.4rem);color:var(--em-800);quotes:"«" "»"}
+.hadith-box small{display:block;color:var(--muted);margin-top:8px}
+
+/* المميزات */
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.feature{background:#fff;border-radius:var(--r);padding:30px 26px;border:1px solid #eee3c8;box-shadow:var(--shadow);transition:.3s;position:relative;overflow:hidden}
+.feature::after{content:"";position:absolute;top:-40px;left:-40px;width:110px;height:110px;border:1.5px solid rgba(201,161,74,.25);transform:rotate(45deg)}
+.feature:hover{transform:translateY(-6px)}
+.f-ico{width:62px;height:62px;border-radius:18px;background:linear-gradient(135deg,var(--em-700),var(--em-500));display:grid;place-items:center;margin-bottom:16px}
+.f-ico svg{width:32px;height:32px}
+.feature h3{font-size:1.25rem;color:var(--em-800);margin-bottom:6px}
+.feature p{color:var(--muted)}
+
+/* أرقام القرآن */
+.stats{background:linear-gradient(160deg,var(--em-800),var(--em-900));color:#fff;overflow:hidden}
+.stats-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.stat{text-align:center;position:relative;padding:10px}
+.star{position:relative;width:150px;height:150px;margin:0 auto 14px}
+.star svg{position:absolute;inset:0;width:100%;height:100%}
+.star .spin{animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.star span{position:absolute;inset:0;display:grid;place-items:center;font-family:'Reem Kufi',sans-serif;font-size:2rem;color:var(--gold-2)}
+.stat b{font-size:1.15rem}
+.stat p{color:#a9c4b8;font-size:.9rem}
+
+/* رحلة الحافظ */
+.journey{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.journey-line{position:absolute;top:58px;right:10%;left:10%;height:3px;background:repeating-linear-gradient(90deg,var(--gold) 0 10px,transparent 10px 18px);z-index:0}
+.step{position:relative;z-index:1;text-align:center}
+.step-ico{width:116px;height:116px;margin:0 auto 18px;position:relative}
+.step-ico svg.frame{position:absolute;inset:0;width:100%;height:100%}
+.step-ico .inner{position:absolute;inset:26px;display:grid;place-items:center}
+.step-ico .inner svg{width:40px;height:40px}
+.step-num{position:absolute;top:-4px;left:-4px;width:34px;height:34px;border-radius:50%;background:var(--gold);color:var(--em-900);font-weight:800;display:grid;place-items:center;font-size:1rem;border:3px solid var(--cream)}
+.step h4{color:var(--em-800);font-size:1.12rem;margin-bottom:4px}
+.step p{color:var(--muted);font-size:.93rem}
+
+/* الإنفوجرافيك المزدوج */
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.info-card{background:#fff;border-radius:28px;padding:36px;box-shadow:var(--shadow);border:1px solid #eee3c8}
+.info-card h3{font-family:'Reem Kufi',sans-serif;color:var(--em-800);font-size:1.55rem;margin-bottom:6px}
+.info-card .sub{color:var(--muted);margin-bottom:24px}
+.donut-wrap{display:flex;align-items:center;gap:30px;flex-wrap:wrap;justify-content:center}
+.donut{width:220px;height:220px;position:relative}
+.donut svg{width:100%;height:100%;transform:rotate(-90deg)}
+.donut circle.seg{fill:none;stroke-width:30;stroke-linecap:butt;transition:stroke-dasharray 1.4s ease}
+.donut-center{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.donut-center b{font-family:'Reem Kufi',sans-serif;font-size:1.5rem;color:var(--em-800);display:block;line-height:1.2}
+.donut-center small{color:var(--muted)}
+.legend{list-style:none;display:grid;gap:14px}
+.legend li{display:flex;align-items:center;gap:12px}
+.legend i{width:18px;height:18px;border-radius:5px;flex:none}
+.legend b{color:var(--em-800)}
+.legend span{color:var(--muted);font-size:.9rem;display:block;line-height:1.4}
+.bars{display:grid;gap:22px}
+.bar-row .top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;gap:10px}
+.bar-row .top b{color:var(--em-800)}
+.bar-row .top span{color:var(--gold);font-weight:800;white-space:nowrap}
+.bar{height:16px;background:var(--cream-2);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--em-500),var(--em-700));transition:width 1.6s cubic-bezier(.2,.8,.2,1);position:relative}
+.bar i::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(255,255,255,.14) 0 8px,transparent 8px 16px)}
+.note{font-size:.85rem;color:var(--muted);margin-top:20px;padding-top:14px;border-top:1px dashed #e4d7b5}
+
+/* الباقات */
+.pricing{background:var(--cream-2)}
+.toggle{display:flex;justify-content:center;margin-bottom:46px}
+.toggle-box{display:inline-flex;background:#fff;border-radius:999px;padding:6px;box-shadow:var(--shadow);border:1px solid #eee3c8;position:relative}
+.toggle-box button{white-space:nowrap;position:relative;z-index:1;border:0;background:none;font-family:inherit;font-weight:700;font-size:1.02rem;padding:11px 28px;border-radius:999px;cursor:pointer;color:var(--muted);transition:.3s}
+.toggle-box button.active{color:#fff}
+.toggle-pill{position:absolute;top:6px;bottom:6px;border-radius:999px;background:var(--em-700);transition:.35s cubic-bezier(.4,1.4,.6,1)}
+.save-tag{background:var(--gold);color:var(--em-900);font-size:.72rem;padding:2px 9px;border-radius:99px;margin-inline-start:6px;vertical-align:middle}
+.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;align-items:stretch}
+.plan{position:relative;background:#fff;border-radius:26px;padding:34px 24px 26px;border:2px solid transparent;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:.3s;cursor:pointer}
+.plan:hover{transform:translateY(-6px)}
+.plan.featured{background:linear-gradient(170deg,var(--em-700),var(--em-900));color:#fff}
+.plan.selected{border-color:var(--gold);box-shadow:0 0 0 5px rgba(201,161,74,.25),var(--shadow)}
+.plan-badge{position:absolute;top:-15px;right:50%;transform:translateX(50%);background:linear-gradient(135deg,var(--gold-2),var(--gold));color:var(--em-900);font-weight:800;font-size:.85rem;padding:5px 18px;border-radius:99px;white-space:nowrap}
+.plan-ico{width:58px;height:58px;margin-bottom:14px}
+.plan h3{font-family:'Reem Kufi',sans-serif;font-size:1.55rem;color:var(--em-800)}
+.plan.featured h3{color:var(--gold-2)}
+.plan .for{color:var(--muted);font-size:.93rem;min-height:48px}
+.plan.featured .for{color:#c3d8cf}
+.price{margin:18px 0 6px;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.price b{font-family:'Reem Kufi',sans-serif;font-size:2.6rem;color:var(--em-800);line-height:1}
+.plan.featured .price b{color:#fff}
+.price span{color:var(--muted);font-weight:500}
+.plan.featured .price span{color:#c3d8cf}
+.saving{min-height:28px;font-size:.88rem;font-weight:700;color:var(--em-500)}
+.plan.featured .saving{color:var(--gold-2)}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 16px}
+.meta span{background:var(--cream);color:var(--em-700);font-size:.82rem;font-weight:700;padding:4px 11px;border-radius:99px}
+.plan.featured .meta span{background:rgba(255,255,255,.1);color:var(--gold-2)}
+.plan ul{list-style:none;display:grid;gap:9px;margin-bottom:24px;flex:1}
+.plan li{display:flex;gap:9px;font-size:.95rem;line-height:1.6}
+.plan li::before{content:"";flex:none;width:10px;height:10px;margin-top:8px;background:var(--gold);transform:rotate(45deg)}
+.plan .btn{width:100%}
+.plan .btn-em{background:var(--em-700)}
+.plan.featured .btn-em{background:linear-gradient(135deg,var(--gold-2),var(--gold));color:var(--em-900)}
+.plan.selected .btn-em{background:var(--gold);color:var(--em-900)}
+.extras{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:40px}
+.extra{display:flex;gap:18px;align-items:center;background:#fff;border-radius:22px;padding:22px 26px;border:1.5px dashed var(--gold)}
+.extra svg{width:52px;height:52px;flex:none}
+.extra h4{color:var(--em-800);font-size:1.15rem}
+.extra p{color:var(--muted);font-size:.95rem}
+
+/* نموذج الطلب */
+.order{background:linear-gradient(160deg,var(--em-800),var(--em-900));color:#fff}
+.order-box{display:grid;grid-template-columns:.9fr 1.1fr;gap:34px;background:rgba(255,255,255,.04);border:1px solid rgba(226,194,122,.3);border-radius:30px;padding:40px;backdrop-filter:blur(4px)}
+.summary h3{font-family:'Reem Kufi',sans-serif;font-size:1.7rem;color:var(--gold-2);margin-bottom:16px}
+.sum-card{background:rgba(255,255,255,.06);border-radius:20px;padding:22px;border:1px solid rgba(255,255,255,.1)}
+.sum-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed rgba(255,255,255,.15);gap:10px}
+.sum-row:last-child{border-bottom:0}
+.sum-row span{color:#a9c4b8}
+.sum-row b{color:#fff;text-align:left}
+.sum-row.total b{color:var(--gold-2);font-size:1.3rem;font-family:'Reem Kufi',sans-serif}
+.empty-hint{color:#c3d8cf;font-size:.95rem;margin-top:14px}
+.empty-hint a{color:var(--gold-2);text-decoration:underline}
+.mini-toggle{display:flex;gap:8px;margin-top:14px}
+.mini-toggle button{flex:1;border:1px solid rgba(226,194,122,.4);background:transparent;color:#e7f1ec;font-family:inherit;font-weight:700;padding:9px;border-radius:12px;cursor:pointer}
+.mini-toggle button.active{background:var(--gold);color:var(--em-900);border-color:var(--gold)}
+form{display:grid;gap:16px}
+.field label{display:block;font-weight:700;margin-bottom:6px;color:#e7f1ec}
+.field label small{color:#a9c4b8;font-weight:400}
+.field input,.field select,.field textarea{width:100%;font-family:inherit;font-size:1rem;padding:13px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;outline:none;transition:.2s}
+.field select option{color:var(--ink)}
+.field input::placeholder,.field textarea::placeholder{color:#8fb0a3}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold);background:rgba(255,255,255,.12)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-err{color:#ffd28a;font-weight:700;min-height:1.4em;font-size:.95rem}
+.send{font-size:1.15rem;padding:16px}
+.send svg{width:24px;height:24px}
+
+/* الأسئلة الشائعة */
+.faq{max-width:860px;margin:auto;display:grid;gap:14px}
+.q{background:#fff;border-radius:18px;border:1px solid #eee3c8;overflow:hidden}
+.q button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:14px;background:none;border:0;font-family:inherit;font-size:1.08rem;font-weight:700;color:var(--em-800);padding:20px 24px;cursor:pointer;text-align:right}
+.q button i{flex:none;width:30px;height:30px;border-radius:50%;background:var(--cream-2);display:grid;place-items:center;color:var(--gold);font-style:normal;font-size:1.3rem;transition:.3s}
+.q.open button i{transform:rotate(45deg);background:var(--gold);color:#fff}
+.q .a{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.q .a p{padding:0 24px 20px;color:var(--muted)}
+
+/* الدعوة الأخيرة */
+.cta{text-align:center;background:var(--cream-2)}
+.cta-box{background:linear-gradient(135deg,var(--em-700),var(--em-900));border-radius:34px;padding:60px 30px;color:#fff;position:relative;overflow:hidden}
+.cta-box h2{font-family:'Reem Kufi',sans-serif;font-size:clamp(1.8rem,4vw,2.6rem);color:var(--gold-2);position:relative}
+.cta-box p{color:#c3d8cf;margin:10px auto 26px;max-width:560px;position:relative}
+.cta-box .hero-actions{justify-content:center;position:relative}
+
+footer{background:var(--em-900);color:#a9c4b8;padding:50px 0 30px;text-align:center}
+footer .brand{justify-content:center;margin-bottom:14px}
+footer .aya{font-size:1.4rem;margin:8px 0 18px}
+footer .copy{font-size:.88rem;border-top:1px solid rgba(255,255,255,.08);padding-top:20px;margin-top:20px}
+footer nav{display:flex;justify-content:center;gap:22px;flex-wrap:wrap}
+footer nav a:hover{color:var(--gold-2)}
+
+/* ويدجت واتساب */
+.wa-widget{position:fixed;bottom:24px;left:24px;z-index:60;display:flex;align-items:flex-end;gap:12px;flex-direction:row-reverse}
+.wa-fab{width:64px;height:64px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(37,211,102,.7);position:relative;cursor:pointer;border:0}
+.wa-fab::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--wa);animation:pulse 2.2s infinite;z-index:-1}
+@keyframes pulse{0%{transform:scale(1);opacity:.6}100%{transform:scale(1.7);opacity:0}}
+.wa-fab svg{width:34px;height:34px}
+.wa-pop{background:#fff;border-radius:18px;box-shadow:0 20px 40px -14px rgba(0,0,0,.35);width:270px;overflow:hidden;transform:translateY(10px) scale(.95);opacity:0;pointer-events:none;transition:.3s;transform-origin:bottom left}
+.wa-pop.show{transform:none;opacity:1;pointer-events:auto}
+.wa-pop .hd{background:#075e54;color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px}
+.wa-pop .hd .av{width:38px;height:38px;border-radius:50%;background:var(--em-700);display:grid;place-items:center;border:2px solid var(--gold-2)}
+.wa-pop .hd b{display:block;line-height:1.2}
+.wa-pop .hd small{color:#bfe8d8;font-size:.78rem}
+.wa-pop .hd button{margin-inline-start:auto;background:none;border:0;color:#fff;font-size:1.3rem;cursor:pointer;line-height:1}
+.wa-pop .bd{padding:16px;background:#ece5dd}
+.wa-pop .msg{background:#fff;border-radius:0 12px 12px 12px;padding:10px 12px;font-size:.92rem;line-height:1.6;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.wa-pop .ft{padding:12px 16px;background:#fff}
+.wa-pop .ft a{width:100%;padding:11px}
+
+/* إظهار عند التمرير */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* الاستجابة */
+@media (max-width:1080px){
+  .plans{grid-template-columns:repeat(2,1fr);row-gap:34px}
+  .stats-grid{grid-template-columns:repeat(3,1fr);row-gap:30px}
+}
+@media (max-width:900px){
+  .nav ul,.nav-cta{display:none}
+  .menu-btn{display:block}
+  .nav ul.open{display:flex;flex-direction:column;position:absolute;top:78px;inset-inline:0;background:rgba(7,42,32,.97);padding:20px 6%;gap:16px}
+  .hero{padding:120px 0 100px}
+  .hero-grid{grid-template-columns:1fr;text-align:center}
+  .hero .lead{margin-inline:auto}
+  .hero-actions,.hero-points{justify-content:center}
+  .hero-art{max-width:320px;order:-1}
+  .features{grid-template-columns:1fr 1fr}
+  .journey{grid-template-columns:1fr;gap:26px}
+  .journey-line{top:0;bottom:0;right:50%;left:auto;width:3px;height:auto;background:repeating-linear-gradient(180deg,var(--gold) 0 10px,transparent 10px 18px)}
+  .step{background:var(--cream);padding:6px 0}
+  .info-grid,.order-box,.extras{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  section{padding:76px 0}
+  .features,.plans{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .star{width:120px;height:120px}
+  .star span{font-size:1.6rem}
+  .order-box{padding:24px}
+  .row2{grid-template-columns:1fr}
+  .info-card{padding:26px 20px}
+  .wa-widget{bottom:16px;left:16px}
+  .toggle-box button{padding:10px 13px;font-size:.88rem}
+  .save-tag{font-size:.64rem;padding:2px 7px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<!-- رموز مشتركة -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="star8" viewBox="0 0 100 100">
+      <rect x="18" y="18" width="64" height="64"/>
+      <rect x="18" y="18" width="64" height="64" transform="rotate(45 50 50)"/>
+    </symbol>
+    <symbol id="wa" viewBox="0 0 32 32"><path fill="#fff" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.7l-.4-.3-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.9-3.9-1.9-6.1C4.9 9.8 9.9 4.9 16 4.9s11.1 4.9 11.1 11-5 10.5-11.1 10.5zm6.1-7.9c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.3-.7.1-.3-.2-1.4-.5-2.7-1.7-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1.1-2.5c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5.1.8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 2-.8 2.2-1.6.3-.8.3-1.4.2-1.6-.1-.1-.3-.2-.6-.4z"/></symbol>
+  </defs>
+</svg>
+
+<header id="top">
+  <div class="container nav">
+    <a href="#" class="brand" aria-label="منصة رتّل">
+      <svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true">
+        <g fill="none" stroke="#d4af5a" stroke-width="4"><use href="#star8"/></g>
+        <circle cx="50" cy="50" r="17" fill="#d4af5a"/>
+        <path d="M38 55c4-6 8-9 12-9s8 3 12 9" stroke="#0b3d2e" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <path d="M50 46v13" stroke="#0b3d2e" stroke-width="3.5" stroke-linecap="round"/>
+      </svg>
+      <div><b>رتّل</b><small>لتحفيظ القرآن الكريم</small></div>
+    </a>
+    <ul id="menu">
+      <li><a href="#about">عن المنصة</a></li>
+      <li><a href="#journey">رحلة الحافظ</a></li>
+      <li><a href="#plans">الباقات</a></li>
+      <li><a href="#faq">الأسئلة الشائعة</a></li>
+      <li><a href="#order">اشترك الآن</a></li>
+    </ul>
+    <a href="#plans" class="btn btn-gold nav-cta">اختر باقتك</a>
+    <button class="menu-btn" id="menuBtn" aria-label="القائمة">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- الواجهة -->
+<section class="hero">
+  <div class="pattern" style="position:absolute;inset:0"></div>
+  <div class="container hero-grid">
+    <div>
+      <span class="badge">✦ تحفيظ القرآن الكريم بحصص فردية</span>
+      <h1>رتّل</h1>
+      <p class="lead">منصة لتحفيظ القرآن الكريم وتعليم التلاوة والتجويد، على يد معلم حافظ لكتاب الله كاملاً، بخطة تناسب مستواك ووقتك.</p>
+      <p class="aya">﴿ وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا ﴾</p>
+      <p class="aya-ref">سورة المزمل، الآية ٤</p>
+      <div class="hero-actions">
+        <a href="#plans" class="btn btn-gold">تصفّح الباقات</a>
+        <a href="#" class="btn btn-ghost js-trial">احجز حصة تجريبية مجانية</a>
+      </div>
+      <div class="hero-points">
+        <span><i></i>لجميع الأعمار</span>
+        <span><i></i>حصص فردية</span>
+        <span><i></i>مواعيد مرنة</span>
+      </div>
+    </div>
+
+    <div class="hero-art">
+      <svg viewBox="0 0 420 480" aria-hidden="true">
+        <defs>
+          <linearGradient id="archG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#1b7a5c"/><stop offset="1" stop-color="#0b3d2e"/>
+          </linearGradient>
+          <linearGradient id="goldG" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#f1d99a"/><stop offset="1" stop-color="#b88a33"/>
+          </linearGradient>
+          <radialGradient id="lightG" cx=".5" cy=".35" r=".6">
+            <stop offset="0" stop-color="#f7e3a8" stop-opacity=".55"/><stop offset="1" stop-color="#f7e3a8" stop-opacity="0"/>
+          </radialGradient>
+          <pattern id="tile" width="40" height="40" patternUnits="userSpaceOnUse">
+            <g fill="none" stroke="#e2c27a" stroke-opacity=".22" stroke-width="1">
+              <rect x="11" y="11" width="18" height="18"/><rect x="11" y="11" width="18" height="18" transform="rotate(45 20 20)"/>
+            </g>
+          </pattern>
+          <clipPath id="archClip"><path d="M50 470V215Q50 70 210 30Q370 70 370 215V470Z"/></clipPath>
+        </defs>
+        <!-- القوس -->
+        <path d="M30 475V210Q30 50 210 8Q390 50 390 210V475Z" fill="url(#goldG)"/>
+        <path d="M50 470V215Q50 70 210 30Q370 70 370 215V470Z" fill="url(#archG)"/>
+        <g clip-path="url(#archClip)">
+          <rect width="420" height="480" fill="url(#tile)"/>
+          <ellipse cx="210" cy="200" rx="170" ry="190" fill="url(#lightG)" class="glow"/>
+        </g>
+        <path d="M70 470V222Q70 92 210 52Q350 92 350 222V470" fill="none" stroke="#e2c27a" stroke-opacity=".6" stroke-width="2" stroke-dasharray="4 6"/>
+        <!-- الفانوس -->
+        <g class="swing" style="transform-origin:210px 30px">
+          <line x1="210" y1="30" x2="210" y2="92" stroke="#e2c27a" stroke-width="2"/>
+          <path d="M196 92h28l-4 8h-20z" fill="url(#goldG)"/>
+          <path d="M194 100h32l6 34-22 18-22-18z" fill="#f7e3a8" stroke="url(#goldG)" stroke-width="3"/>
+          <path d="M210 104v44M199 112l11 34 11-34" stroke="#c9a14a" stroke-width="1.5" fill="none"/>
+          <circle cx="210" cy="126" r="7" fill="#fff6d6" class="glow"/>
+          <path d="M202 152h16l-8 10z" fill="url(#goldG)"/>
+        </g>
+        <!-- نجوم -->
+        <g fill="#f1d99a">
+          <path class="glow" d="M110 170l4 9 9 4-9 4-4 9-4-9-9-4 9-4z"/>
+          <path class="glow" style="animation-delay:1s" d="M315 150l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/>
+          <path class="glow" style="animation-delay:2s" d="M300 250l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z"/>
+        </g>
+        <!-- المصحف على الرحل -->
+        <g class="float">
+          <!-- الرحل -->
+          <path d="M120 420L210 360L300 420" stroke="#8a5a2b" stroke-width="12" stroke-linecap="round" fill="none"/>
+          <path d="M120 360L210 420L300 360" stroke="#a46d36" stroke-width="12" stroke-linecap="round" fill="none"/>
+          <!-- الغلاف -->
+          <path d="M98 300Q150 280 210 306Q270 280 322 300V372Q270 352 210 378Q150 352 98 372Z" fill="#0b3d2e" stroke="url(#goldG)" stroke-width="3"/>
+          <!-- الصفحات -->
+          <path d="M106 296Q156 276 210 300V368Q156 344 106 362Z" fill="#fffaf0"/>
+          <path d="M314 296Q264 276 210 300V368Q264 344 314 362Z" fill="#fdf5e3"/>
+          <g stroke="#c9a14a" stroke-width="2" stroke-linecap="round" opacity=".8">
+            <path d="M122 306Q160 294 198 310M122 320Q160 308 198 324M122 334Q160 322 198 338M122 348Q160 336 198 352"/>
+            <path d="M298 306Q260 294 222 310M298 320Q260 308 222 324M298 334Q260 322 222 338M298 348Q260 336 222 352"/>
+          </g>
+          <rect x="140" y="284" width="30" height="8" rx="2" fill="none" stroke="#c9a14a" stroke-width="1.5" opacity=".7" transform="rotate(-8 155 288)"/>
+          <path d="M210 300V380" stroke="#c9a14a" stroke-width="2"/>
+          <path d="M205 372l5 32 5-32" fill="#c9a14a"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <svg class="hero-wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40Q360 0 720 40T1440 40V80H0Z" fill="#f3ecdb"/></svg>
+</section>
+
+<!-- الحديث -->
+<div class="hadith">
+  <div class="container">
+    <div class="hadith-box reveal">
+      <q>خيرُكم مَن تعلَّم القرآنَ وعلَّمه</q>
+      <small>رواه البخاري</small>
+    </div>
+  </div>
+</div>
+
+<!-- عن المنصة -->
+<section id="about" class="pattern-light">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="ornament">✦</div>
+      <h2>لماذا تختار منصة رتّل؟</h2>
+      <p>نرافقك في رحلتك مع كتاب الله خطوة بخطوة، باهتمام فردي ومنهج واضح.</p>
+    </div>
+    <div class="features">
+      <div class="feature reveal">
+        <div class="f-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#e2c27a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5z"/><path d="M12 6v13"/></svg></div>
+        <h3>معلم حافظ للقرآن كاملاً</h3>
+        <p>تتلقّى القرآن من معلم يحفظ كتاب الله كاملاً، ويتقن أحكام التلاوة والتجويد.</p>
+      </div>
+      <div class="feature reveal">
+        <div class="f-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#e2c27a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></div>
+        <h3>حصص فردية</h3>
+        <p>المعلم معك وحدك طوال الحصة، فيتابع تلاوتك ويصحّح أخطاءك أولاً بأول.</p>
+      </div>
+      <div class="feature reveal">
+        <div class="f-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#e2c27a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6M9 4a2 2 0 0 0-2 2v0h10v0a2 2 0 0 0-2-2M7 6H5v15h14V6h-2"/><path d="M9 12l2 2 4-4M9 17h6"/></svg></div>
+        <h3>خطة شخصية</h3>
+        <p>نحدد مستواك في الحصة الأولى، ثم نبني لك خطة حفظ ومراجعة تناسب قدرتك.</p>
+      </div>
+      <div class="feature reveal">
+        <div class="f-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#e2c27a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <h3>مواعيد مرنة</h3>
+        <p>تختار الأوقات التي تناسبك، صباحاً أو مساءً، بالتنسيق مع المعلم.</p>
+      </div>
+      <div class="feature reveal">
+        <div class="f-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#e2c27a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+        <h3>متابعة وتقارير</h3>
+        <p>تقارير دورية توضّح مقدار الحفظ ومستوى الإتقان، تطمئن بها أنت أو ولي الأمر.</p>
+      </div>
+      <div class="feature reveal">
+        <div class="f-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#e2c27a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="10" r="2.5"/><path d="M2 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14 20c0-2.5 1.3-4.6 3-4.6s4 1.6 4 4.6"/></svg></div>
+        <h3>لجميع الأعمار</h3>
+        <p>للصغار والكبار، للمبتدئ الذي يتعلّم القراءة وللحافظ الذي يريد تثبيت حفظه.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- أرقام القرآن -->
+<section class="stats">
+  <div class="pattern" style="position:absolute;inset:0"></div>
+  <div class="container" style="position:relative">
+    <div class="sec-head dark reveal">
+      <div class="ornament">✦</div>
+      <h2>القرآن الكريم بالأرقام</h2>
+      <p>هذا ما ستحمله في صدرك بإذن الله حين تتمّ رحلتك.</p>
+    </div>
+    <div class="stats-grid">
+      <div class="stat reveal">
+        <div class="star">
+          <svg viewBox="0 0 100 100" class="spin"><g fill="rgba(226,194,122,.08)" stroke="#c9a14a" stroke-width="1.5"><use href="#star8"/></g></svg>
+          <span data-count="30">٠</span>
+        </div>
+        <b>جزءاً</b><p>من الفاتحة إلى الناس</p>
+      </div>
+      <div class="stat reveal">
+        <div class="star">
+          <svg viewBox="0 0 100 100" class="spin" style="animation-direction:reverse"><g fill="rgba(226,194,122,.08)" stroke="#c9a14a" stroke-width="1.5"><use href="#star8"/></g></svg>
+          <span data-count="60">٠</span>
+        </div>
+        <b>حزباً</b><p>في كل جزء حزبان</p>
+      </div>
+      <div class="stat reveal">
+        <div class="star">
+          <svg viewBox="0 0 100 100" class="spin"><g fill="rgba(226,194,122,.08)" stroke="#c9a14a" stroke-width="1.5"><use href="#star8"/></g></svg>
+          <span data-count="114">٠</span>
+        </div>
+        <b>سورة</b><p>مكّية ومدنيّة</p>
+      </div>
+      <div class="stat reveal">
+        <div class="star">
+          <svg viewBox="0 0 100 100" class="spin" style="animation-direction:reverse"><g fill="rgba(226,194,122,.08)" stroke="#c9a14a" stroke-width="1.5"><use href="#star8"/></g></svg>
+          <span data-count="604">٠</span>
+        </div>
+        <b>صفحة</b><p>في مصحف المدينة النبوية</p>
+      </div>
+      <div class="stat reveal">
+        <div class="star">
+          <svg viewBox="0 0 100 100" class="spin"><g fill="rgba(226,194,122,.08)" stroke="#c9a14a" stroke-width="1.5"><use href="#star8"/></g></svg>
+          <span data-count="6236">٠</span>
+        </div>
+        <b>آية</b><p>بعدّ أهل الكوفة</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- رحلة الحافظ -->
+<section id="journey">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="ornament">✦</div>
+      <h2>رحلة الحافظ في خمس خطوات</h2>
+      <p>من أول رسالة حتى ختم القرآن الكريم، هذا هو الطريق.</p>
+    </div>
+    <div class="journey">
+      <div class="journey-line"></div>
+      <div class="step reveal">
+        <div class="step-ico">
+          <svg class="frame" viewBox="0 0 100 100"><g fill="#0f4c3a" stroke="#c9a14a" stroke-width="2"><use href="#star8"/></g></svg>
+          <div class="inner"><svg viewBox="0 0 24 24" fill="none" stroke="#e2c27a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 10h8"/></svg></div>
+          <span class="step-num">١</span>
+        </div>
+        <h4>اختر باقتك</h4><p>تصفّح الباقات واختر الأنسب، ثم أرسل طلبك عبر واتساب.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-ico">
+          <svg class="frame" viewBox="0 0 100 100"><g fill="#0f4c3a" stroke="#c9a14a" stroke-width="2"><use href="#star8"/></g></svg>
+          <div class="inner"><svg viewBox="0 0 24 24" fill="none" stroke="#e2c27a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></div>
+          <span class="step-num">٢</span>
+        </div>
+        <h4>تحديد المستوى</h4><p>حصة تجريبية مجانية يتعرّف فيها المعلم على مستواك.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-ico">
+          <svg class="frame" viewBox="0 0 100 100"><g fill="#0f4c3a" stroke="#c9a14a" stroke-width="2"><use href="#star8"/></g></svg>
+          <div class="inner"><svg viewBox="0 0 24 24" fill="none" stroke="#e2c27a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></div>
+          <span class="step-num">٣</span>
+        </div>
+        <h4>خطة مخصّصة</h4><p>جدول حفظ ومراجعة مبنيّ على مستواك ووقتك.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-ico">
+          <svg class="frame" viewBox="0 0 100 100"><g fill="#0f4c3a" stroke="#c9a14a" stroke-width="2"><use href="#star8"/></g></svg>
+          <div class="inner"><svg viewBox="0 0 24 24" fill="none" stroke="#e2c27a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5z"/><path d="M12 6v13"/></svg></div>
+          <span class="step-num">٤</span>
+        </div>
+        <h4>حفظ ومتابعة</h4><p>حصص منتظمة: حفظ جديد، وتسميع، ومراجعة.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-ico">
+          <svg class="frame" viewBox="0 0 100 100"><g fill="#c9a14a" stroke="#0f4c3a" stroke-width="2"><use href="#star8"/></g></svg>
+          <div class="inner"><svg viewBox="0 0 24 24" fill="none" stroke="#0b3d2e" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg></div>
+          <span class="step-num">٥</span>
+        </div>
+        <h4>الختمة بإذن الله</h4><p>تختم كتاب الله حفظاً وتبدأ مرحلة التثبيت.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- إنفوجرافيك الحصة والمدة -->
+<section style="padding-top:0">
+  <div class="container info-grid">
+    <div class="info-card reveal">
+      <h3>كيف تُقسَّم الحصة؟</h3>
+      <p class="sub">توزيع تقريبي لوقت الحصة في باقة الحفظ.</p>
+      <div class="donut-wrap">
+        <div class="donut">
+          <svg viewBox="0 0 200 200">
+            <circle cx="100" cy="100" r="70" fill="none" stroke="#f3ecdb" stroke-width="30"/>
+            <circle class="seg" data-p="40" data-o="0" cx="100" cy="100" r="70" stroke="#0f4c3a" stroke-dasharray="0 440"/>
+            <circle class="seg" data-p="35" data-o="40" cx="100" cy="100" r="70" stroke="#c9a14a" stroke-dasharray="0 440"/>
+            <circle class="seg" data-p="25" data-o="75" cx="100" cy="100" r="70" stroke="#1b7a5c" stroke-dasharray="0 440"/>
+          </svg>
+          <div class="donut-center"><div><b>٤٥ دقيقة</b><small>مدة الحصة</small></div></div>
+        </div>
+        <ul class="legend">
+          <li><i style="background:#0f4c3a"></i><div><b>٤٠٪ حفظ جديد</b><span>تلقّي المقطع الجديد وترديده</span></div></li>
+          <li><i style="background:#c9a14a"></i><div><b>٣٥٪ تسميع ومراجعة</b><span>تثبيت ما حُفظ سابقاً</span></div></li>
+          <li><i style="background:#1b7a5c"></i><div><b>٢٥٪ تجويد وتصحيح</b><span>أحكام التلاوة ومخارج الحروف</span></div></li>
+        </ul>
+      </div>
+    </div>
+    <div class="info-card reveal">
+      <h3>كم تحتاج لتختم القرآن حفظاً؟</h3>
+      <p class="sub">المدة التقريبية حسب مقدار الحفظ اليومي.</p>
+      <div class="bars">
+        <div class="bar-row">
+          <div class="top"><b>صفحتان يومياً</b><span>نحو سنة وشهرين</span></div>
+          <div class="bar"><i data-w="25"></i></div>
+        </div>
+        <div class="bar-row">
+          <div class="top"><b>صفحة يومياً</b><span>نحو سنتين وأربعة أشهر</span></div>
+          <div class="bar"><i data-w="50"></i></div>
+        </div>
+        <div class="bar-row">
+          <div class="top"><b>نصف صفحة يومياً</b><span>نحو أربع سنوات وثمانية أشهر</span></div>
+          <div class="bar"><i data-w="100"></i></div>
+        </div>
+      </div>
+      <p class="note">الحساب على أساس ٦٠٤ صفحات، والحفظ خمسة أيام في الأسبوع. والأهم من السرعة هو الإتقان والاستمرار.</p>
+    </div>
+  </div>
+</section>
+
+<!-- الباقات -->
+<section id="plans" class="pricing pattern-light">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="ornament">✦</div>
+      <h2>باقات منصة رتّل</h2>
+      <p>اختر الباقة المناسبة لك ونوع الاشتراك، ثم أرسل طلبك مباشرة عبر واتساب.</p>
+    </div>
+
+    <div class="toggle reveal">
+      <div class="toggle-box" role="tablist">
+        <span class="toggle-pill" id="pill"></span>
+        <button class="active" data-cycle="monthly" role="tab">اشتراك شهري</button>
+        <button data-cycle="yearly" role="tab">اشتراك سنوي <span class="save-tag">شهران مجاناً</span></button>
+      </div>
+    </div>
+
+    <div class="plans" id="plansGrid"></div>
+
+    <div class="extras">
+      <div class="extra reveal">
+        <svg viewBox="0 0 60 60" aria-hidden="true"><g fill="#faf6ec" stroke="#c9a14a" stroke-width="2"><rect x="11" y="11" width="38" height="38" transform="rotate(45 30 30)"/></g><path d="M20 30h20M30 20v20" stroke="#0f4c3a" stroke-width="3" stroke-linecap="round"/></svg>
+        <div><h4>حصة تجريبية مجانية</h4><p>جرّب قبل أن تشترك، ويحدد المعلم مستواك والباقة الأنسب لك.</p></div>
+      </div>
+      <div class="extra reveal">
+        <svg viewBox="0 0 60 60" aria-hidden="true"><g fill="#faf6ec" stroke="#c9a14a" stroke-width="2"><rect x="11" y="11" width="38" height="38" transform="rotate(45 30 30)"/></g><text x="30" y="36" text-anchor="middle" font-family="Tajawal" font-weight="800" font-size="15" fill="#0f4c3a">٪١٥</text></svg>
+        <div><h4>خصم العائلة ١٥٪</h4><p>للفرد الثاني وما بعده من نفس الأسرة، على جميع الباقات.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- نموذج الطلب -->
+<section id="order" class="order">
+  <div class="pattern" style="position:absolute;inset:0"></div>
+  <div class="container" style="position:relative">
+    <div class="sec-head dark reveal">
+      <div class="ornament">✦</div>
+      <h2>أكمل طلب الاشتراك</h2>
+      <p>راجع الباقة التي اخترتها، واكتب بياناتك، ثم اضغط زر الإرسال لتنتقل إلى واتساب مباشرة.</p>
+    </div>
+    <div class="order-box reveal">
+      <div class="summary">
+        <h3>ملخّص طلبك</h3>
+        <div class="sum-card">
+          <div class="sum-row"><span>الباقة</span><b id="sPlan">لم تُختر بعد</b></div>
+          <div class="sum-row"><span>الحصص</span><b id="sSessions">—</b></div>
+          <div class="sum-row"><span>نوع الاشتراك</span><b id="sCycle">شهري</b></div>
+          <div class="sum-row total"><span>الإجمالي</span><b id="sPrice">—</b></div>
+        </div>
+        <div class="mini-toggle">
+          <button type="button" data-cycle="monthly" class="active">شهري</button>
+          <button type="button" data-cycle="yearly">سنوي</button>
+        </div>
+        <p class="empty-hint" id="hint">لم تختر باقة بعد. <a href="#plans">اختر باقتك من هنا</a></p>
+      </div>
+      <form id="orderForm" novalidate>
+        <div class="field">
+          <label for="plan">الباقة</label>
+          <select id="plan">
+            <option value="">اختر الباقة</option>
+          </select>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="name">الاسم <small>(اختياري)</small></label>
+            <input id="name" type="text" placeholder="اكتب اسمك">
+          </div>
+          <div class="field">
+            <label for="who">الاشتراك لـ</label>
+            <select id="who">
+              <option>نفسي</option>
+              <option>ابني أو ابنتي</option>
+              <option>أكثر من فرد في العائلة</option>
+            </select>
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="age">عمر الطالب <small>(اختياري)</small></label>
+            <input id="age" type="text" inputmode="numeric" placeholder="مثال: ١٠ سنوات">
+          </div>
+          <div class="field">
+            <label for="time">الوقت المناسب</label>
+            <select id="time">
+              <option>صباحاً</option>
+              <option>بعد الظهر</option>
+              <option selected>مساءً</option>
+              <option>مرن</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="notes">ملاحظات <small>(اختياري)</small></label>
+          <textarea id="notes" rows="3" placeholder="مثال: أحفظ جزء عمّ وأرغب في إكمال جزء تبارك"></textarea>
+        </div>
+        <div class="form-err" id="err" role="alert"></div>
+        <button type="submit" class="btn btn-wa send">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><use href="#wa"/></svg>
+          أرسل الطلب عبر واتساب
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- الأسئلة الشائعة -->
+<section id="faq" class="pattern-light">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="ornament">✦</div>
+      <h2>الأسئلة الشائعة</h2>
+    </div>
+    <div class="faq" id="faqList"></div>
+  </div>
+</section>
+
+<!-- الدعوة الأخيرة -->
+<section class="cta">
+  <div class="container">
+    <div class="cta-box reveal">
+      <div class="pattern" style="position:absolute;inset:0"></div>
+      <h2>ابدأ رحلتك مع القرآن اليوم</h2>
+      <p>خطوة واحدة تفصلك عن أول حصة. احجز حصتك التجريبية المجانية الآن.</p>
+      <div class="hero-actions">
+        <a href="#" class="btn btn-wa js-trial"><svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><use href="#wa"/></svg>احجز حصة تجريبية</a>
+        <a href="#plans" class="btn btn-ghost">تصفّح الباقات</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <a href="#" class="brand">
+      <svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true">
+        <g fill="none" stroke="#d4af5a" stroke-width="4"><use href="#star8"/></g>
+        <circle cx="50" cy="50" r="17" fill="#d4af5a"/>
+        <path d="M38 55c4-6 8-9 12-9s8 3 12 9" stroke="#072a20" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <path d="M50 46v13" stroke="#072a20" stroke-width="3.5" stroke-linecap="round"/>
+      </svg>
+      <div><b>رتّل</b><small>لتحفيظ القرآن الكريم</small></div>
+    </a>
+    <p class="aya">﴿ إِنَّ هَٰذَا الْقُرْآنَ يَهْدِي لِلَّتِي هِيَ أَقْوَمُ ﴾</p>
+    <nav>
+      <a href="#about">عن المنصة</a>
+      <a href="#plans">الباقات</a>
+      <a href="#faq">الأسئلة الشائعة</a>
+      <a href="#" class="js-trial">تواصل معنا</a>
+    </nav>
+    <p class="copy">جميع الحقوق محفوظة © منصة رتّل <span id="yr">٢٠٢٦</span></p>
+  </div>
+</footer>
+
+<!-- ويدجت واتساب -->
+<div class="wa-widget">
+  <button class="wa-fab" id="waFab" aria-label="تواصل عبر واتساب"><svg viewBox="0 0 32 32"><use href="#wa"/></svg></button>
+  <div class="wa-pop" id="waPop" role="dialog" aria-label="محادثة واتساب">
+    <div class="hd">
+      <div class="av"><svg width="22" height="22" viewBox="0 0 100 100"><g fill="none" stroke="#e2c27a" stroke-width="7"><use href="#star8"/></g></svg></div>
+      <div><b>منصة رتّل</b><small>نرد عادةً خلال وقت قصير</small></div>
+      <button id="waClose" aria-label="إغلاق">×</button>
+    </div>
+    <div class="bd"><div class="msg">السلام عليكم ورحمة الله 🌿<br>كيف نقدر نخدمك؟ اسألنا عن الباقات أو احجز حصتك التجريبية المجانية.</div></div>
+    <div class="ft"><a href="#" class="btn btn-wa js-chat"><svg width="20" height="20" viewBox="0 0 32 32"><use href="#wa"/></svg>ابدأ المحادثة</a></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var WA = '966531489270';
+  var AR = '٠١٢٣٤٥٦٧٨٩';
+  function ar(n){ return String(n).replace(/\d/g,function(d){return AR[d];}); }
+  function waLink(text){ return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(text); }
+
+  var PLANS = [
+    { id:'start', name:'باقة البداية', for:'للمبتدئين والأطفال، ومن يريد تصحيح تلاوته من الأساس.',
+      perWeek:2, minutes:30, monthly:350, yearly:3500,
+      icon:'<svg viewBox="0 0 60 60"><g fill="#faf6ec" stroke="#c9a14a" stroke-width="2"><use href="#star8"/></g><path d="M30 20v20M22 32l8 8 8-8" stroke="#0f4c3a" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="rotate(180 30 30)"/></svg>',
+      items:['تعليم الحروف ومخارجها','القاعدة النورانية وتصحيح التلاوة','حفظ قصار السور من جزء عمّ','أسلوب مبسّط يناسب الصغار'] },
+    { id:'review', name:'باقة المراجعة والتثبيت', for:'للحفّاظ، ولمن حفظ أجزاء من القرآن ويريد تثبيتها.',
+      perWeek:3, minutes:45, monthly:500, yearly:5000,
+      icon:'<svg viewBox="0 0 60 60"><g fill="#faf6ec" stroke="#c9a14a" stroke-width="2"><use href="#star8"/></g><path d="M21 30a9 9 0 1 0 3-6.7M21 20v5h5" stroke="#0f4c3a" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      items:['جدول مراجعة يمرّ على المحفوظ كاملاً','تسميع دقيق وتصحيح المتشابهات','تثبيت الحفظ القديم وربطه','اختبار دوري لقياس الإتقان'] },
+    { id:'hifz', name:'باقة الحفظ', for:'لمن يريد حفظ القرآن الكريم بخطة واضحة ومتابعة مستمرة.',
+      perWeek:3, minutes:45, monthly:650, yearly:6500, featured:true,
+      icon:'<svg viewBox="0 0 60 60"><g fill="rgba(226,194,122,.15)" stroke="#e2c27a" stroke-width="2"><use href="#star8"/></g><path d="M30 24c-3-2-7-2.5-10-2v15c3-.5 7 0 10 2 3-2 7-2.5 10-2V22c-3-.5-7 0-10 2zM30 24v15" stroke="#e2c27a" stroke-width="2.4" fill="none" stroke-linejoin="round"/></svg>',
+      items:['خطة حفظ شخصية حسب مستواك','مراجعة منتظمة لما حفظته','تطبيق أحكام التجويد أثناء الحفظ','تقرير شهري بمستوى الطالب'] },
+    { id:'itqan', name:'باقة الإتقان', for:'حفظ مكثّف لمن يريد ختم القرآن في وقت أقصر.',
+      perWeek:5, minutes:60, monthly:1200, yearly:12000,
+      icon:'<svg viewBox="0 0 60 60"><g fill="#faf6ec" stroke="#c9a14a" stroke-width="2"><use href="#star8"/></g><path d="M22 36l4-12 4 7 4-7 4 12z" stroke="#0f4c3a" stroke-width="2.6" fill="#e2c27a" stroke-linejoin="round"/></svg>',
+      items:['حفظ جديد مع مراجعة قريبة وبعيدة','متابعة يومية عبر واتساب للتسميع','اختبار شهري وتقرير مفصّل','أولوية في اختيار المواعيد'] }
+  ];
+
+  var state = { cycle:'monthly', plan:null };
+
+
+  function perWeekLabel(n){ return n===2 ? 'حصتان أسبوعياً' : ar(n) + ' حصص أسبوعياً'; }
+  function priceOf(p){ return state.cycle==='monthly' ? p.monthly : p.yearly; }
+  function money(n){ return ar(n.toLocaleString('en-US').replace(/,/g,'٬')); }
+
+  /* بناء البطاقات */
+  var grid = document.getElementById('plansGrid');
+  var sel = document.getElementById('plan');
+  PLANS.forEach(function(p){
+    var el = document.createElement('div');
+    el.className = 'plan reveal' + (p.featured ? ' featured' : '');
+    el.dataset.id = p.id;
+    el.innerHTML =
+      (p.featured ? '<span class="plan-badge">الأكثر طلباً</span>' : '') +
+      '<div class="plan-ico">' + p.icon + '</div>' +
+      '<h3>' + p.name + '</h3>' +
+      '<p class="for">' + p.for + '</p>' +
+      '<div class="price"><b class="js-amt"></b><span class="js-per"></span></div>' +
+      '<div class="saving js-save"></div>' +
+      '<div class="meta"><span>' + perWeekLabel(p.perWeek) + '</span><span>' + ar(p.minutes) + ' دقيقة للحصة</span><span>' + ar(p.perWeek*4) + ' حصة شهرياً</span></div>' +
+      '<ul>' + p.items.map(function(i){return '<li>'+i+'</li>';}).join('') + '</ul>' +
+      '<button class="btn btn-em js-pick" type="button">اختر هذه الباقة</button>';
+    el.addEventListener('click', function(){ pick(p.id, true); });
+    grid.appendChild(el);
+    var o = document.createElement('option'); o.value = p.id; o.textContent = p.name; sel.appendChild(o);
+  });
+
+  function render(){
+    document.querySelectorAll('.plan').forEach(function(el){
+      var p = PLANS.filter(function(x){return x.id===el.dataset.id;})[0];
+      el.querySelector('.js-amt').textContent = money(priceOf(p));
+      el.querySelector('.js-per').textContent = state.cycle==='monthly' ? 'ريال / شهرياً' : 'ريال / سنوياً';
+      el.querySelector('.js-save').textContent = state.cycle==='yearly' ? 'توفّر ' + money(p.monthly*12 - p.yearly) + ' ريال سنوياً' : '';
+      var chosen = state.plan===p.id;
+      el.classList.toggle('selected', chosen);
+      el.querySelector('.js-pick').textContent = chosen ? '✓ تم اختيار الباقة' : 'اختر هذه الباقة';
+    });
+    document.querySelectorAll('[data-cycle]').forEach(function(b){ b.classList.toggle('active', b.dataset.cycle===state.cycle); });
+    movePill();
+    var p = PLANS.filter(function(x){return x.id===state.plan;})[0];
+    document.getElementById('sCycle').textContent = state.cycle==='monthly' ? 'شهري' : 'سنوي';
+    document.getElementById('sPlan').textContent = p ? p.name : 'لم تُختر بعد';
+    document.getElementById('sSessions').textContent = p ? perWeekLabel(p.perWeek) + '، ' + ar(p.minutes) + ' دقيقة' : '—';
+    document.getElementById('sPrice').textContent = p ? money(priceOf(p)) + ' ريال' : '—';
+    document.getElementById('hint').style.display = p ? 'none' : 'block';
+    sel.value = state.plan || '';
+  }
+
+  function pick(id, scroll){
+    state.plan = id; render();
+    document.getElementById('err').textContent = '';
+    if(scroll){ setTimeout(function(){ document.getElementById('order').scrollIntoView({behavior:'smooth'}); }, 250); }
+  }
+  sel.addEventListener('change', function(){ state.plan = sel.value || null; render(); });
+
+  document.querySelectorAll('[data-cycle]').forEach(function(b){
+    b.addEventListener('click', function(e){ e.stopPropagation(); state.cycle = b.dataset.cycle; render(); });
+  });
+
+  var pill = document.getElementById('pill');
+  function movePill(){
+    var a = document.querySelector('.toggle-box button.active');
+    if(!a) return;
+    pill.style.width = a.offsetWidth + 'px';
+    pill.style.right = (a.parentNode.offsetWidth - a.offsetLeft - a.offsetWidth) + 'px';
+  }
+  window.addEventListener('resize', movePill);
+
+  /* إرسال الطلب */
+  document.getElementById('orderForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var p = PLANS.filter(function(x){return x.id===state.plan;})[0];
+    if(!p){ document.getElementById('err').textContent = 'فضلاً اختر الباقة أولاً.'; sel.focus(); return; }
+    var name = document.getElementById('name').value.trim();
+    var age = document.getElementById('age').value.trim();
+    var notes = document.getElementById('notes').value.trim();
+    var lines = [
+      'السلام عليكم ورحمة الله وبركاته',
+      'أرغب في الاشتراك في منصة رتّل:',
+      '',
+      'الباقة: ' + p.name,
+      'نوع الاشتراك: ' + (state.cycle==='monthly' ? 'شهري' : 'سنوي'),
+      'السعر: ' + money(priceOf(p)) + ' ريال',
+      'الحصص: ' + perWeekLabel(p.perWeek) + '، ' + ar(p.minutes) + ' دقيقة',
+      'الاشتراك لـ: ' + document.getElementById('who').value,
+      'الوقت المناسب: ' + document.getElementById('time').value
+    ];
+    if(name) lines.push('الاسم: ' + name);
+    if(age) lines.push('عمر الطالب: ' + age);
+    if(notes) lines.push('ملاحظات: ' + notes);
+    window.open(waLink(lines.join('\n')), '_blank');
+  });
+
+  /* روابط واتساب العامة */
+  var trialMsg = 'السلام عليكم ورحمة الله وبركاته\nأرغب في حجز حصة تجريبية مجانية في منصة رتّل.';
+  var chatMsg = 'السلام عليكم ورحمة الله وبركاته\nلدي استفسار عن باقات منصة رتّل.';
+  document.querySelectorAll('.js-trial').forEach(function(a){ a.href = waLink(trialMsg); a.target = '_blank'; a.rel = 'noopener'; });
+  document.querySelectorAll('.js-chat').forEach(function(a){ a.href = waLink(chatMsg); a.target = '_blank'; a.rel = 'noopener'; });
+
+  /* ويدجت واتساب */
+  var pop = document.getElementById('waPop');
+  document.getElementById('waFab').addEventListener('click', function(){ pop.classList.toggle('show'); });
+  document.getElementById('waClose').addEventListener('click', function(){ pop.classList.remove('show'); sessionStorage.setItem('waClosed','1'); });
+  setTimeout(function(){ if(!sessionStorage.getItem('waClosed')) pop.classList.add('show'); }, 6000);
+
+  /* الأسئلة الشائعة */
+  var FAQ = [
+    ['كيف تتم الحصص؟','الحصص فردية عن بُعد عبر مكالمة فيديو، في المواعيد التي يُتّفق عليها مع المعلم.'],
+    ['هل تناسب المنصة الأطفال؟','نعم، باقة البداية مصمّمة للأطفال والمبتدئين بأسلوب مبسّط ومشوّق، ويمكن للأطفال الأكبر الانضمام إلى باقة الحفظ.'],
+    ['لا أجيد القراءة جيداً، هل أستطيع البدء؟','بالتأكيد. ابدأ بباقة البداية لتتعلّم الحروف ومخارجها وتصحّح تلاوتك، ثم انتقل إلى الحفظ.'],
+    ['ما الفرق بين الاشتراك الشهري والسنوي؟','الحصص نفسها في الحالتين، لكن في الاشتراك السنوي تدفع قيمة عشرة أشهر فقط، فتحصل على شهرين مجاناً.'],
+    ['كيف أدفع قيمة الاشتراك؟','بعد إرسال طلبك عبر واتساب نتواصل معك لتأكيد الموعد وتوضيح طريقة الدفع.'],
+    ['ماذا لو فاتتني حصة؟','يمكن تعويض الحصة بالتنسيق مع المعلم إذا أُبلغ بالغياب مسبقاً.'],
+    ['هل يمكنني تغيير الباقة لاحقاً؟','نعم، يمكنك الترقية إلى باقة أعلى في أي وقت حسب تقدّمك.']
+  ];
+  var fl = document.getElementById('faqList');
+  FAQ.forEach(function(f){
+    var d = document.createElement('div'); d.className = 'q reveal';
+    d.innerHTML = '<button type="button" aria-expanded="false">' + f[0] + '<i>+</i></button><div class="a"><p>' + f[1] + '</p></div>';
+    var b = d.querySelector('button'), a = d.querySelector('.a');
+    b.addEventListener('click', function(){
+      var open = d.classList.toggle('open');
+      b.setAttribute('aria-expanded', open);
+      a.style.maxHeight = open ? a.scrollHeight + 'px' : 0;
+    });
+    fl.appendChild(d);
+  });
+
+  /* القائمة والرأس */
+  var header = document.querySelector('header');
+  function onScroll(){ header.classList.toggle('scrolled', window.scrollY > 30); }
+  window.addEventListener('scroll', onScroll); onScroll();
+  var menu = document.getElementById('menu');
+  document.getElementById('menuBtn').addEventListener('click', function(){ menu.classList.toggle('open'); });
+  menu.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ menu.classList.remove('open'); }); });
+
+  /* الحركة عند الظهور */
+  function countUp(el){
+    var target = +el.dataset.count, start = null, dur = 1600;
+    function step(t){
+      if(!start) start = t;
+      var k = Math.min((t-start)/dur, 1), v = Math.round(target * (1 - Math.pow(1-k,3)));
+      el.textContent = ar(v); if(k<1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  var C = 2*Math.PI*70;
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(!en.isIntersecting) return;
+      var t = en.target; t.classList.add('in');
+      t.querySelectorAll('[data-count]').forEach(countUp);
+      t.querySelectorAll('.seg').forEach(function(s){
+        var len = C * s.dataset.p/100;
+        s.style.strokeDasharray = (len-2) + ' ' + (C-len+2);
+        s.style.strokeDashoffset = -C * s.dataset.o/100;
+      });
+      t.querySelectorAll('.bar i').forEach(function(b){ b.style.width = b.dataset.w + '%'; });
+      io.unobserve(t);
+    });
+  }, { threshold:.15 });
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+  document.getElementById('yr').textContent = ar(new Date().getFullYear());
+  render();
+  setTimeout(movePill, 300);
+  if(document.fonts) document.fonts.ready.then(movePill);
+})();
+</script>
+</body>
+</html>
