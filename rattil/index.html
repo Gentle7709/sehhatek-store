@@ -255,8 +255,8 @@ footer nav{display:flex;justify-content:center;gap:22px;flex-wrap:wrap}
 footer nav a:hover{color:var(--gold-2)}
 
 /* ويدجت واتساب */
-.wa-widget{position:fixed;bottom:24px;left:24px;z-index:60;display:flex;align-items:flex-end;gap:12px;flex-direction:row-reverse}
-.wa-fab{width:64px;height:64px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(37,211,102,.7);position:relative;cursor:pointer;border:0}
+.wa-widget{pointer-events:none;position:fixed;bottom:24px;left:24px;z-index:60;display:flex;align-items:flex-end;gap:12px;flex-direction:row-reverse}
+.wa-fab{pointer-events:auto;width:64px;height:64px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(37,211,102,.7);position:relative;cursor:pointer;border:0}
 .wa-fab::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--wa);animation:pulse 2.2s infinite;z-index:-1}
 @keyframes pulse{0%{transform:scale(1);opacity:.6}100%{transform:scale(1.7);opacity:0}}
 .wa-fab svg{width:34px;height:34px}
