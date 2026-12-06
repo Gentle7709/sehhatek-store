@@ -961,7 +961,6 @@ footer nav a:hover{color:var(--gold-2)}
   var pop = document.getElementById('waPop');
   document.getElementById('waFab').addEventListener('click', function(){ pop.classList.toggle('show'); });
   document.getElementById('waClose').addEventListener('click', function(){ pop.classList.remove('show'); sessionStorage.setItem('waClosed','1'); });
-  setTimeout(function(){ if(!sessionStorage.getItem('waClosed')) pop.classList.add('show'); }, 6000);
 
   /* الأسئلة الشائعة */
   var FAQ = [
