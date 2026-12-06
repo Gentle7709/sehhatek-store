@@ -806,11 +806,28 @@ footer nav a:hover{color:var(--gold-2)}
   </div>
 </div>
 
+<!-- نماذج مخفية لتسجيل الطلبات في نتلفاي -->
+<form name="orders" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input name="bot-field"><input name="plan"><input name="cycle"><input name="price"><input name="sessions">
+  <input name="who"><input name="time"><input name="name"><input name="age"><textarea name="notes"></textarea>
+</form>
+<form name="clicks" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input name="bot-field"><input name="source">
+</form>
+
 <script>
 (function(){
   var WA = '966531489270';
   var AR = '٠١٢٣٤٥٦٧٨٩';
   function ar(n){ return String(n).replace(/\d/g,function(d){return AR[d];}); }
+  function track(form, data){
+    data['form-name'] = form;
+    try{
+      fetch('/', { method:'POST', keepalive:true,
+        headers:{'Content-Type':'application/x-www-form-urlencoded'},
+        body:new URLSearchParams(data).toString() });
+    }catch(e){}
+  }
   function waLink(text){ return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(text); }
 
   var PLANS = [
@@ -924,6 +941,11 @@ footer nav a:hover{color:var(--gold-2)}
     if(name) lines.push('الاسم: ' + name);
     if(age) lines.push('عمر الطالب: ' + age);
     if(notes) lines.push('ملاحظات: ' + notes);
+    track('orders', {
+      plan:p.name, cycle:(state.cycle==='monthly' ? 'شهري' : 'سنوي'), price:priceOf(p),
+      sessions:perWeekLabel(p.perWeek) + '، ' + ar(p.minutes) + ' دقيقة',
+      who:document.getElementById('who').value, time:document.getElementById('time').value,
+      name:name, age:age, notes:notes });
     window.open(waLink(lines.join('\n')), '_blank');
   });
 
@@ -932,6 +954,8 @@ footer nav a:hover{color:var(--gold-2)}
   var chatMsg = 'السلام عليكم ورحمة الله وبركاته\nلدي استفسار عن باقات منصة رتّل.';
   document.querySelectorAll('.js-trial').forEach(function(a){ a.href = waLink(trialMsg); a.target = '_blank'; a.rel = 'noopener'; });
   document.querySelectorAll('.js-chat').forEach(function(a){ a.href = waLink(chatMsg); a.target = '_blank'; a.rel = 'noopener'; });
+  document.querySelectorAll('.js-trial').forEach(function(a){ a.addEventListener('click', function(){ track('clicks', {source:'حجز حصة تجريبية'}); }); });
+  document.querySelectorAll('.js-chat').forEach(function(a){ a.addEventListener('click', function(){ track('clicks', {source:'ويدجت واتساب'}); }); });
 
   /* ويدجت واتساب */
   var pop = document.getElementById('waPop');
