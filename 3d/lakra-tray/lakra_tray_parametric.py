@@ -34,10 +34,14 @@ def dish(cx, cy, r, depth):  # spherical finger scoop
 tray = body()
 cuts = []
 
-# ---------- cup pocket (back-left)
-CUP_D, CUP_DEPTH = 64.0, 4.0
-cup_c = (52 * s, 40)
-cuts.append(pocket(CS.circle(CUP_D / 2).translate(cup_c), CUP_DEPTH))
+# ---------- stepped pocket: shallow wide step + deeper inner seat
+# a wide-based cup rests on the step, a narrow-based one drops into the inner seat
+def stepped(c, d_out, dep_out, d_in, dep_in):
+    return [pocket(CS.circle(d_out / 2).translate(c), dep_out),
+            pocket(CS.circle(d_in / 2).translate(c), dep_in)]
+
+# coffee cup (back-left): espresso/cortado base 45-50 -> inner, cappuccino/latte base 55-62 -> outer
+cuts += stepped((48 * s, 40), 66.0, 3.0, 53.0, 6.0)
 
 # ---------- card slot (back-right), leaning back 8 deg + half-round finger scoop
 SLOT_T, SLOT_LEN, SLOT_DEPTH, LEAN = 4.0, 58.0, 18.0, 8.0
@@ -48,19 +52,17 @@ cuts.append(slot)
 half = M.cube((40, 40, 40)).translate((slot_x, slot_y0 + SLOT_LEN / 2 - 20, H - 20))
 cuts.append(dish(slot_x, slot_y0 + SLOT_LEN / 2, 15, 7) ^ half)   # front half only
 
-# ---------- spoon recess (front-left): bowl + handle + finger dip
+# ---------- spoon recess (front-left): fits tea/coffee spoons up to ~125 mm
 SP_Y = 32.0
-bowl = CS.circle(1.0).scale((14, 19)).translate((112 * s, SP_Y))           # 28 x 38 oval
-handle = CS.square((205 * s - 112 * s, 12)).translate((112 * s, SP_Y - 6))
-handle_end = CS.circle(6).translate((205 * s, SP_Y))
+bowl = CS.circle(1.0).scale((21, 14)).translate((107 * s, SP_Y))           # 42 x 28 oval
+handle = CS.square((206 * s - 107 * s, 12)).translate((107 * s, SP_Y - 6))
+handle_end = CS.circle(6).translate((206 * s, SP_Y))
 cuts.append(pocket(bowl, 6.0))
 cuts.append(pocket(handle + handle_end, 4.0))
 cuts.append(dish(158 * s, SP_Y, 13, 9))
 
-# ---------- glass pocket (front-right)
-GL_D, GL_DEPTH = 68.0, 5.0
-gl_c = (168 * s, 90)
-cuts.append(pocket(CS.circle(GL_D / 2).translate(gl_c), GL_DEPTH))
+# tea (front-right): Saudi tea glass / istikana base 40-48 -> inner, tea cup / water glass base 55-62 -> outer
+cuts += stepped((168 * s, 90), 68.0, 3.0, 52.0, 6.0)
 
 # ---------- rubber-feet recesses on underside (10 mm bumpers)
 for fx in (16 * s, L - 16 * s):
