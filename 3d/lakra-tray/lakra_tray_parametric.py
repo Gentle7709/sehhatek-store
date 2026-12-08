@@ -136,7 +136,7 @@ for g in getattr(logo, 'geoms', [logo]):
     for ring in [g.exterior] + list(g.interiors):
         loops.append([((x - (minx + maxx) / 2) * k + CENTER[0], (y - (miny + maxy) / 2) * k + CENTER[1])
                       for x, y in list(ring.coords)[:-1]])
-LOGO_D = 1.2
+LOGO_D = 2.4   # engraving depth (12 layers @ 0.2)
 logo_cs = CS(loops, m3.FillRule.EvenOdd)
 tray = tray - M.extrude(logo_cs, LOGO_D + 1).translate((0, 0, H - LOGO_D))
 inlay = M.extrude(logo_cs, LOGO_D).translate((0, 0, H - LOGO_D))
