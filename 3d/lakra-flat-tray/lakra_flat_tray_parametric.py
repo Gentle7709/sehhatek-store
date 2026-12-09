@@ -113,7 +113,8 @@ th = wb[3] - wb[1]
 s_l = 1.35 * th / (lb[3] - lb[1])                 # lamp a little taller than the text
 lamp = affinity.scale(lamp, s_l, s_l, origin=(lb[0], lb[1]))
 lamp = affinity.translate(lamp, wb[2] + 0.30 * th - lb[0], wb[1] - lb[1])
-mark = unary_union([word, lamp])
+WITH_LAMP = False                                  # wordmark only, as requested
+mark = unary_union([word, lamp]) if WITH_LAMP else word
 mb = mark.bounds; aspect = (mb[3] - mb[1]) / (mb[2] - mb[0])
 
 # biggest placement on the flat top of the plateau (clear of slope and rim)
@@ -142,7 +143,7 @@ mark = affinity.scale(affinity.translate(mark, -(mb[0] + mb[2]) / 2, -(mb[1] + m
 # make thin lamp strokes printable: at least ~1 mm wide
 lamp_part = mark.difference(affinity.scale(affinity.translate(word, -(mb[0]+mb[2])/2, -(mb[1]+mb[3])/2), k, k, origin=(0, 0)).buffer(0.01))
 stroke_fix = max(0.0, (1.0 - 4.8 * k * s_l) / 2)
-mark = unary_union([mark, lamp_part.buffer(stroke_fix)]) if stroke_fix > 0 else mark
+mark = unary_union([mark, lamp_part.buffer(stroke_fix)]) if (WITH_LAMP and stroke_fix > 0) else mark
 mark = affinity.translate(mark, lcx, lcy)
 loops = []
 for g in getattr(mark, 'geoms', [mark]):
