@@ -3,9 +3,11 @@ import { getStore } from "@netlify/blobs"
 
 export const EVENTS_STORE = "rattil-events"
 export const DAILY_STORE = "rattil-daily"
+export const ORDERS_STORE = "rattil-orders"
 export const TZ = "Asia/Riyadh"
 
 export function events() { return getStore(EVENTS_STORE) }
+export function orders() { return getStore({ name: ORDERS_STORE, consistency: "strong" }) }
 export function daily() { return getStore({ name: DAILY_STORE, consistency: "strong" }) }
 
 /** تاريخ اليوم بتوقيت الرياض بصيغة YYYY-MM-DD */

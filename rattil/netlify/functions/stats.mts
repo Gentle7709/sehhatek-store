@@ -1,8 +1,8 @@
 // يعيد الإحصائيات اليومية للوحة التحكم (محمي بمفتاح)
 import type { Config } from "@netlify/functions"
+import { authorized } from "../lib/auth.mts"
 import { aggregateRaw, daily, riyadhDate, type Day } from "../lib/stats.mts"
 
-const KEY_SHA256 = "4ef9cd09a99a6ceaedcacbbf6acc6e11e0a05835bffccfcd7c3f8abbff510468"
 
 function addDays(date: string, n: number) {
   const d = new Date(date + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n)
@@ -10,12 +10,7 @@ function addDays(date: string, n: number) {
 }
 
 export default async (req: Request) => {
-  // المفتاح نفسه غير محفوظ في الكود، فقط بصمته (SHA-256)
-  const given = req.headers.get("x-dashboard-key") || ""
-  const digest = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(given))))
-    .map((b) => b.toString(16).padStart(2, "0")).join("")
-  const expected = Netlify.env.get("DASHBOARD_KEY_SHA256") || KEY_SHA256
-  if (!given || digest !== expected) return Response.json({ error: "unauthorized" }, { status: 401 })
+  if (!(await authorized(req))) return Response.json({ error: "unauthorized" }, { status: 401 })
   const url = new URL(req.url)
   const today = riyadhDate()
   const to = /^\d{4}-\d{2}-\d{2}$/.test(url.searchParams.get("to") || "") ? url.searchParams.get("to")! : today

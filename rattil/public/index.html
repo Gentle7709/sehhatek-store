@@ -957,9 +957,9 @@ footer nav a:hover{color:var(--gold-2)}
   /* إحصائيات الزيارات (بدون ملفات تعريف ارتباط) */
   var OWNER = false; try{ OWNER = localStorage.getItem('r_owner') === '1'; }catch(e){}
   function an(type, extra){
-    if(OWNER) return;
+    if(OWNER && type !== 'order') return;
     try{
-      var o = {type:type}; for(var k in (extra||{})) o[k] = extra[k];
+      var o = {type:type}; if(OWNER) o.own = 1; for(var k in (extra||{})) o[k] = extra[k];
       var body = JSON.stringify(o);
       if(navigator.sendBeacon) navigator.sendBeacon('/api/track', new Blob([body], {type:'text/plain'}));
       else fetch('/api/track', {method:'POST', body:body, keepalive:true}).catch(function(){});
@@ -969,6 +969,7 @@ footer nav a:hover{color:var(--gold-2)}
     var day = ''; try{ day = new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Riyadh'}).format(new Date()); }catch(e){ day = new Date().toISOString().slice(0,10); }
     var lv = null; try{ lv = localStorage.getItem('r_lv'); localStorage.setItem('r_lv', day); }catch(e){}
     var q = new URLSearchParams(location.search);
+    try{ if(!sessionStorage.getItem('r_src')) sessionStorage.setItem('r_src', JSON.stringify({ref:document.referrer, utm:q.get('utm_source')||''})); }catch(e){}
     an('pv', { ref:document.referrer, utm:q.get('utm_source')||'', camp:q.get('utm_campaign')||'', path:location.pathname, nv: lv !== day, nu: !lv });
   })();
   function waLink(text){ return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(text); }
@@ -1138,7 +1139,11 @@ footer nav a:hover{color:var(--gold-2)}
       sessions:perWeekLabel(p.perWeek) + '، ' + ar(p.minutes) + ' دقيقة',
       who:document.getElementById('who').value, time:(timeText() || 'غير محدد'),
       name:name, age:age, notes:notes });
-    an('order', {plan:p.name, cycle:(state.cycle==='monthly' ? 'شهري' : 'سنوي'), price:priceOf(p)});
+    var first = {}; try{ first = JSON.parse(sessionStorage.getItem('r_src')||'{}'); }catch(err){}
+    an('order', {plan:p.name, cycle:(state.cycle==='monthly' ? 'شهري' : 'سنوي'), price:priceOf(p),
+      sessions:perWeekLabel(p.perWeek) + '، ' + ar(p.minutes) + ' دقيقة',
+      who:document.getElementById('who').value, time:(timeText() || 'غير محدد'),
+      name:name, age:age, notes:notes, ref:first.ref||'', utm:first.utm||''});
     window.open(waLink(lines.join('\n')), '_blank');
   });
 

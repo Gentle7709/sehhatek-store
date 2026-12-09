@@ -108,6 +108,24 @@ details.tv table{margin-top:8px}
 .plan li{list-style:none;display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:.93rem}
 .plan li:last-child{border-bottom:0}
 .plan input{margin-top:6px;accent-color:var(--s1);width:17px;height:17px;flex:none}
+/* الطلبات الواردة */
+.ord-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.seg{display:inline-flex;background:#f3eedf;border-radius:10px;padding:3px}
+.seg button{border:0;background:none;font:inherit;font-size:.85rem;font-weight:700;color:var(--ink-2);padding:6px 14px;border-radius:8px;cursor:pointer}
+.seg button.on{background:#fff;color:var(--em-800);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.ord-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.ord{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#fffdf8;position:relative}
+.ord.test{background:#faf8f3;border-style:dashed}
+.ord h3{font-size:1.05rem;color:var(--em-800);display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-left:30px}
+.ord .when{color:var(--muted);font-size:.8rem;margin:2px 0 10px}
+.ord dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:.88rem}
+.ord dt{color:var(--muted)}
+.ord dd{color:var(--ink);font-weight:500;word-break:break-word}
+.ord .price{font-weight:800;color:var(--em-700)}
+.ord .del{position:absolute;top:10px;left:10px;border:0;background:none;color:var(--muted);cursor:pointer;font-size:1.1rem;width:28px;height:28px;border-radius:8px}
+.ord .del:hover{background:#f6e3df;color:var(--bad)}
+.badge.gold{background:#f7ecd2;color:#7a5410}
+.badge.gray{background:#eceae4;color:var(--muted)}
 .plan li.done span{color:var(--muted);text-decoration:line-through}
 .note{background:#fff8e6;border:1px solid #f0dcaa;border-radius:14px;padding:12px 16px;font-size:.9rem;color:#6b5418}
 .note b{color:#4f3d0e}
@@ -167,6 +185,16 @@ ol.steps li{margin:6px 0}
   <div id="content" hidden>
 
     <div class="grid kpis" id="kpis"></div>
+
+    <div class="sec-title"><h2>الطلبات الواردة</h2></div>
+    <p class="sec-desc">كل طلب يُرسل من نموذج الاشتراك يُحفظ هنا بتفاصيله قبل فتح واتساب، حتى لو لم يُكمل الشخص الإرسال في واتساب.</p>
+    <section class="card" style="margin-bottom:22px">
+      <div class="ord-bar">
+        <div class="seg" id="ordSeg"><button data-f="week" class="on">الأسبوع المعروض</button><button data-f="all">كل الطلبات</button></div>
+        <div style="display:flex;gap:8px;align-items:center"><span class="sub" id="ordCount" style="margin:0"></span><button class="copy" id="ordCsv">تنزيل ملف إكسل</button></div>
+      </div>
+      <div id="ordList"><div class="empty">جاري تحميل الطلبات…</div></div>
+    </section>
 
     <section class="grid two">
       <div class="card">
@@ -320,6 +348,7 @@ ol.steps li{margin:6px 0}
         document.getElementById('loading').hidden = true;
         document.getElementById('content').hidden = false;
         render();
+        loadOrders();
       })
       .catch(function(e){
         if(e !== 'auth'){ document.getElementById('loading').textContent = 'تعذّر تحميل البيانات. حاول التحديث بعد قليل.'; }
@@ -341,6 +370,7 @@ ol.steps li{margin:6px 0}
 
   /* ===== العرض ===== */
   function render(){
+    renderOrders();
     var end = addDays(WEEK, 6);
     var cur = range(WEEK, 7), prev = range(addDays(WEEK,-7), 7);
     var isCurrent = WEEK === weekStart(TODAY);
@@ -673,6 +703,72 @@ ol.steps li{margin:6px 0}
       cb.addEventListener('change', function(){ saved[i] = cb.checked; cb.closest('li').classList.toggle('done', cb.checked); try{ localStorage.setItem(key, JSON.stringify(saved)); }catch(e){} });
     });
   }
+
+  /* ===== الطلبات الواردة ===== */
+  var ORDERS = null, ORD_F = 'week';
+  var CYCLE_BADGE = { 'شهري':'', 'سنوي':'gold' };
+  function loadOrders(){
+    fetch('/api/orders', { headers:{'x-dashboard-key':KEY}, cache:'no-store' })
+      .then(function(r){ if(!r.ok) throw 0; return r.json(); })
+      .then(function(j){ ORDERS = j.orders || []; renderOrders(); })
+      .catch(function(){ document.getElementById('ordList').innerHTML = '<div class="empty">تعذّر تحميل الطلبات.</div>'; });
+  }
+  function ordTime(o){
+    var d = new Date(o.at);
+    var t = new Intl.DateTimeFormat('ar-SA-u-nu-arab-ca-gregory', {timeZone:'Asia/Riyadh', weekday:'long', day:'numeric', month:'long', hour:'numeric', minute:'2-digit'}).format(d);
+    return t;
+  }
+  function ordPlace(o){ return [CITY[o.city]||o.city, o.cc ? country(o.cc) : ''].filter(Boolean).join('، ') || '—'; }
+  function visibleOrders(){
+    if(!ORDERS) return [];
+    if(ORD_F === 'all') return ORDERS;
+    var end = addDays(WEEK, 6);
+    return ORDERS.filter(function(o){ return o.date >= WEEK && o.date <= end; });
+  }
+  function renderOrders(){
+    if(!ORDERS || !WEEK) return;
+    var list = visibleOrders(), real = list.filter(function(o){ return !o.test; });
+    var total = real.reduce(function(a,o){ return a + (o.price||0); }, 0);
+    document.getElementById('ordCount').innerHTML = num(real.length) + ' طلب' + (total ? ' · ' + num(total) + ' ريال' : '') + (list.length > real.length ? ' · ' + num(list.length-real.length) + ' تجريبي' : '');
+    var el = document.getElementById('ordList');
+    if(!list.length){ el.innerHTML = '<div class="empty">' + (ORD_F === 'week' ? 'لا توجد طلبات في هذا الأسبوع.' : 'لم تصل أي طلبات بعد.') + '</div>'; return; }
+    el.innerHTML = '<div class="ord-list">' + list.map(function(o){
+      var rows = [
+        ['الاشتراك', '<span class="badge ' + (CYCLE_BADGE[o.cycle]||'') + '">' + esc(o.cycle) + '</span> <span class="price">' + num(o.price) + ' ريال</span>'],
+        ['الحصص', esc(o.sessions||'—')],
+        ['الاشتراك لـ', esc(o.who||'—')],
+        ['الوقت المناسب', esc(o.time||'—')],
+        ['عمر الطالب', esc(o.age||'—')]
+      ];
+      if(o.notes) rows.push(['ملاحظات', esc(o.notes)]);
+      rows.push(['جاء من', esc(SRC[o.src]||o.src||'—')]);
+      rows.push(['الموقع والجهاز', esc(ordPlace(o)) + ' · ' + esc(o.dev||'')]);
+      return '<div class="ord' + (o.test ? ' test' : '') + '"><button class="del" title="حذف الطلب" data-id="' + esc(o.id) + '">×</button>' +
+        '<h3>' + esc(o.name || 'بدون اسم') + ' <span class="badge">' + esc(o.plan) + '</span>' + (o.test ? ' <span class="badge gray">تجربة من جهازك</span>' : '') + '</h3>' +
+        '<div class="when">' + ordTime(o) + '</div><dl>' + rows.map(function(r){ return '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>'; }).join('') + '</dl></div>';
+    }).join('') + '</div>';
+  }
+  document.getElementById('ordSeg').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if(!b) return;
+    ORD_F = b.dataset.f;
+    this.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on', x === b); });
+    renderOrders();
+  });
+  document.getElementById('ordList').addEventListener('click', function(e){
+    var b = e.target.closest('.del'); if(!b) return;
+    if(!confirm('حذف هذا الطلب نهائياً من اللوحة؟')) return;
+    fetch('/api/orders?id=' + encodeURIComponent(b.dataset.id), { method:'DELETE', headers:{'x-dashboard-key':KEY} })
+      .then(function(r){ if(!r.ok) throw 0; ORDERS = ORDERS.filter(function(o){ return o.id !== b.dataset.id; }); renderOrders(); })
+      .catch(function(){ alert('تعذّر الحذف، حاول مرة أخرى.'); });
+  });
+  document.getElementById('ordCsv').addEventListener('click', function(){
+    var list = visibleOrders(); if(!list.length){ alert('لا توجد طلبات للتنزيل.'); return; }
+    var head = ['التاريخ والوقت','الاسم','الباقة','نوع الاشتراك','السعر (ريال)','الحصص','الاشتراك لـ','الوقت المناسب','عمر الطالب','ملاحظات','جاء من','المدينة','الدولة','الجهاز','تجريبي'];
+    var cell = function(v){ v = String(v==null?'':v); if(/^[=+\-@]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g,'""') + '"'; };
+    var rows = list.map(function(o){ return [ordTime(o), o.name, o.plan, o.cycle, o.price, o.sessions, o.who, o.time, o.age, o.notes, SRC[o.src]||o.src, CITY[o.city]||o.city, o.cc ? country(o.cc) : '', o.dev, o.test ? 'نعم' : ''].map(cell).join(','); });
+    var blob = new Blob(['\ufeff' + [head.map(cell).join(',')].concat(rows).join('\r\n')], {type:'text/csv;charset=utf-8'});
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'طلبات-رتل.csv'; document.body.appendChild(a); a.click(); a.remove();
+  });
 
   document.getElementById('prevW').addEventListener('click', function(){ WEEK = addDays(WEEK,-7); render(); });
   document.getElementById('nextW').addEventListener('click', function(){ WEEK = addDays(WEEK,7); render(); });

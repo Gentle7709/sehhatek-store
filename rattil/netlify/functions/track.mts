@@ -1,6 +1,6 @@
 // يستقبل أحداث الزوار من الموقع ويسجلها
 import type { Config, Context } from "@netlify/functions"
-import { classifySource, isBot, writeEvent } from "../lib/stats.mts"
+import { classifySource, isBot, orders, riyadhDate, writeEvent } from "../lib/stats.mts"
 
 const TYPES = new Set(["pv", "plans_view", "plan_pick", "order", "click"])
 const PLANS = new Set(["باقة البداية", "باقة المراجعة والتثبيت", "باقة الحفظ", "باقة الإتقان"])
@@ -32,6 +32,21 @@ export default async (req: Request, context: Context) => {
     if (b.type === "order") {
       e.cycle = b.cycle === "سنوي" ? "سنوي" : "شهري"
       e.price = Math.max(0, Math.min(20000, Number(b.price) || 0))
+      // حفظ تفاصيل الطلب كاملة لعرضها في لوحة التحكم
+      const now = new Date()
+      const own = new URL(req.url).hostname
+      const id = `${now.getTime().toString(36)}-${Math.random().toString(36).slice(2, 8)}`
+      const rec = {
+        id, at: now.toISOString(), date: riyadhDate(now), test: !!b.own,
+        plan: e.plan, cycle: e.cycle, price: e.price,
+        sessions: s(b.sessions, 80), who: s(b.who, 40), time: s(b.time, 60),
+        name: s(b.name, 80), age: s(b.age, 20), notes: s(b.notes, 600),
+        src: classifySource(s(b.ref, 300), s(b.utm, 40), own).src,
+        dev: /mobi|android|iphone/i.test(ua || "") ? "جوال" : /ipad|tablet/i.test(ua || "") ? "جهاز لوحي" : "كمبيوتر",
+        cc: context.geo?.country?.code || "", city: context.geo?.city || "",
+      }
+      context.waitUntil(orders().setJSON(id, rec))
+      if (b.own) return new Response(null, { status: 204 }) // طلب تجريبي من جهاز المالك: لا يُحسب في الإحصائيات
     }
   } else if (b.type === "click") {
     if (!CLICKS.has(b.source)) return new Response(null, { status: 400 })
