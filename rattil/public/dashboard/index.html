@@ -586,9 +586,10 @@ ol.steps li{margin:6px 0}
     }).join('');
   }
   function audit(){
-    Promise.all(['/', '/robots.txt', '/sitemap.xml', '/llms.txt'].map(function(u){ return fetch(u, {cache:'no-store'}).then(function(r){ return r.ok ? r.text() : ''; }).catch(function(){ return ''; }); }))
+    Promise.all(['/', '/robots.txt', '/sitemap.xml', '/llms.txt', '/google948ee748c5485cb9.html'].map(function(u){ return fetch(u, {cache:'no-store'}).then(function(r){ return r.ok ? r.text() : ''; }).catch(function(){ return ''; }); }))
     .then(function(res){
       var doc = new DOMParser().parseFromString(res[0], 'text/html');
+      var gsc = /google-site-verification/.test(res[4]);
       var title = (doc.querySelector('title')||{}).textContent || '';
       var desc = (doc.querySelector('meta[name="description"]')||{}).content || '';
       var ld = []; doc.querySelectorAll('script[type="application/ld+json"]').forEach(function(s){ try{ var j = JSON.parse(s.textContent); (j['@graph']||[j]).forEach(function(x){ ld.push(x); }); }catch(e){} });
@@ -614,7 +615,7 @@ ol.steps li{margin:6px 0}
         ['خريطة الموقع sitemap.xml', /<urlset/.test(res[2]) ? 'ok' : 'no'],
         ['حجم المحتوى النصي', words >= 600 ? 'ok' : words >= 300 ? 'wa' : 'no', ar(words) + ' كلمة'],
         ['وصف الصور', noAlt ? 'wa' : 'ok', imgs.length ? ar(noAlt) + ' صورة بلا وصف' : 'الرسومات مضمّنة في الصفحة'],
-        ['التحقق من قوقل سيرش كونسول', doc.querySelector('meta[name="google-site-verification"]') ? 'ok' : 'no', 'أرسل رمز التحقق لإضافته'],
+        ['التحقق من قوقل سيرش كونسول', (doc.querySelector('meta[name="google-site-verification"]') || gsc) ? 'ok' : 'no', gsc ? 'تم التحقق بملف HTML' : 'أرسل رمز التحقق لإضافته'],
         ['النطاق الخاص', /netlify\.app$/.test(location.hostname) ? 'wa' : 'ok', /netlify\.app$/.test(location.hostname) ? 'الموقع على نطاق فرعي، والنطاق الخاص يقوّي الثقة والترتيب' : '']
       ]);
       checkList('geoChecks', 'geoScore', [
