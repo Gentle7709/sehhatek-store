@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>لوحة أداء منصة رتّل</title>
+<link rel="icon" href="/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --em-900:#072a20; --em-800:#0b3d2e; --em-700:#0f4c3a;
+  --s1:#11875f; --s2:#b07d1a; --gold:#c9a14a; --gold-2:#e2c27a;
+  --bg:#f6f2e7; --card:#ffffff; --ink:#1f2a25; --ink-2:#4d5a53; --muted:#76837c; --line:#ebe4d2; --grid:#efe9db;
+  --good:#1e7d4f; --bad:#b3412e; --warn:#a86a00;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{font-family:'Tajawal',sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+a{color:var(--s1)}
+.wrap{width:min(1280px,94%);margin:auto}
+/* الرأس */
+.top{background:linear-gradient(160deg,var(--em-800),var(--em-900));color:#fff;padding:18px 0 70px}
+.top-row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px}
+.brand svg{width:42px;height:42px}
+.brand b{font-family:'Reem Kufi';font-size:1.5rem;color:var(--gold-2);display:block;line-height:1.1}
+.brand small{color:#bcd6cb;font-size:.8rem}
+.weeknav{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.07);border:1px solid rgba(226,194,122,.3);border-radius:14px;padding:6px}
+.weeknav button{background:none;border:0;color:#fff;font:inherit;font-size:1.2rem;width:36px;height:36px;border-radius:10px;cursor:pointer}
+.weeknav button:hover:not(:disabled){background:rgba(255,255,255,.1)}
+.weeknav button:disabled{opacity:.3;cursor:default}
+.weeknav span{min-width:210px;text-align:center;font-weight:700}
+.weeknav span small{display:block;font-weight:400;color:#bcd6cb;font-size:.78rem}
+.actions{display:flex;gap:8px}
+.btn{border:1px solid rgba(226,194,122,.5);background:transparent;color:#fff;font:inherit;font-weight:700;padding:8px 14px;border-radius:12px;cursor:pointer}
+.btn:hover{background:rgba(226,194,122,.12)}
+.title{margin-top:22px}
+.title h1{font-family:'Reem Kufi';font-size:2rem}
+.title p{color:#bcd6cb}
+main{margin-top:-50px;padding-bottom:60px}
+/* البطاقات */
+.grid{display:grid;gap:18px}
+.kpis{grid-template-columns:repeat(6,1fr)}
+.card{background:var(--card);border-radius:20px;padding:22px;box-shadow:0 10px 30px -18px rgba(7,42,32,.35);border:1px solid var(--line)}
+.card h2{font-size:1.12rem;color:var(--em-800);display:flex;align-items:center;gap:8px}
+.card .sub{color:var(--muted);font-size:.88rem;margin:2px 0 14px}
+.kpi .lbl{color:var(--ink-2);font-size:.9rem;font-weight:500}
+.kpi .val{font-family:'Reem Kufi';font-size:2.2rem;color:var(--ink);line-height:1.2;margin:6px 0 2px}
+.kpi .dl{font-size:.82rem;font-weight:700;color:var(--muted)}
+.dl.up{color:var(--good)} .dl.down{color:var(--bad)}
+.two{grid-template-columns:1.6fr 1fr}
+.half{grid-template-columns:1fr 1fr}
+.three{grid-template-columns:repeat(3,1fr)}
+section{margin-top:18px}
+.sec-title{display:flex;align-items:center;gap:10px;margin:34px 0 4px}
+.sec-title h2{font-family:'Reem Kufi';font-size:1.5rem;color:var(--em-800)}
+.sec-title::after{content:"";flex:1;height:1px;background:var(--line)}
+.sec-desc{color:var(--muted);margin-bottom:12px;font-size:.93rem}
+/* الرسوم */
+.chart{position:relative}
+.chart svg{width:100%;height:auto;display:block;overflow:visible}
+.chart .ax{font-size:11px;fill:var(--muted);font-family:'Tajawal'}
+.chart .gl{stroke:var(--grid);stroke-width:1}
+.legend{display:flex;gap:16px;font-size:.85rem;color:var(--ink-2);margin-bottom:8px;flex-wrap:wrap}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-left:6px;vertical-align:-1px}
+.tip{position:absolute;pointer-events:none;background:#fff;border:1px solid var(--line);box-shadow:0 10px 24px -12px rgba(0,0,0,.3);border-radius:12px;padding:8px 12px;font-size:.85rem;white-space:nowrap;z-index:5;display:none}
+.tip b{display:block;color:var(--em-800);margin-bottom:2px}
+.tip i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-left:6px}
+/* أشرطة أفقية */
+.hbars{display:grid;gap:10px}
+.hb{display:grid;grid-template-columns:130px 1fr 54px;align-items:center;gap:10px;font-size:.9rem;position:relative}
+.hb .n{color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hb .t{height:14px;background:transparent;border-radius:4px;position:relative}
+.hb .t span{position:absolute;top:0;bottom:0;right:0;background:var(--s1);border-radius:4px 0 0 4px;min-width:2px;transition:width .6s}
+.hb .t span.zero{background:var(--grid)}
+.hb .v{font-weight:700;color:var(--ink);text-align:left}
+.hb:hover .t span{filter:brightness(1.1)}
+.empty{color:var(--muted);font-size:.9rem;padding:18px 0;text-align:center}
+.funnel .hb{grid-template-columns:150px 1fr 90px}
+.funnel .hb .v small{color:var(--muted);font-weight:500}
+/* جداول */
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--line)}
+thead th{color:var(--muted);font-weight:700;font-size:.82rem;background:#fbf8f0}
+td.num{font-weight:700;text-align:left;white-space:nowrap}
+details.tv{margin-top:10px;font-size:.85rem}
+details.tv summary{cursor:pointer;color:var(--muted)}
+details.tv table{margin-top:8px}
+/* شارات */
+.badge{display:inline-block;padding:2px 9px;border-radius:99px;font-size:.75rem;font-weight:700;background:#f3eedf;color:var(--ink-2)}
+.st{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:.85rem}
+.st.ok{color:var(--good)} .st.no{color:var(--bad)} .st.wa{color:var(--warn)}
+.st::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor}
+.checks li{list-style:none;display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+.checks li:last-child{border-bottom:0}
+.checks li small{display:block;color:var(--muted);font-size:.8rem}
+.score{display:flex;align-items:center;gap:16px;margin-bottom:10px}
+.score b{font-family:'Reem Kufi';font-size:2.6rem;color:var(--em-800)}
+.meter{flex:1;height:12px;border-radius:99px;background:var(--grid);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--s1);border-radius:99px}
+.links .row{display:grid;grid-template-columns:110px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.links code{direction:ltr;text-align:left;background:#fbf8f0;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:.78rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+.copy{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;font:inherit;font-size:.82rem;font-weight:700;cursor:pointer;color:var(--em-700)}
+.copy:hover{background:#f3eedf}
+.plan li{list-style:none;display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:.93rem}
+.plan li:last-child{border-bottom:0}
+.plan input{margin-top:6px;accent-color:var(--s1);width:17px;height:17px;flex:none}
+.plan li.done span{color:var(--muted);text-decoration:line-through}
+.note{background:#fff8e6;border:1px solid #f0dcaa;border-radius:14px;padding:12px 16px;font-size:.9rem;color:#6b5418}
+.note b{color:#4f3d0e}
+ol.steps{padding-right:20px;font-size:.92rem;color:var(--ink-2)}
+ol.steps li{margin:6px 0}
+/* المفتاح */
+.gate{position:fixed;inset:0;background:rgba(7,42,32,.92);display:grid;place-items:center;z-index:50}
+.gate form{background:#fff;border-radius:22px;padding:30px;width:min(420px,92%);text-align:center}
+.gate h2{font-family:'Reem Kufi';color:var(--em-800);margin-bottom:6px}
+.gate p{color:var(--muted);font-size:.92rem;margin-bottom:16px}
+.gate input{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;direction:ltr;text-align:center}
+.gate button{margin-top:12px;width:100%;padding:12px;border:0;border-radius:12px;background:var(--em-700);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.gate .err{color:var(--bad);font-size:.88rem;min-height:1.3em;margin-top:8px}
+.loading{text-align:center;color:var(--muted);padding:40px}
+@media (max-width:1100px){.kpis{grid-template-columns:repeat(3,1fr)}.three{grid-template-columns:1fr 1fr}}
+@media (max-width:800px){.two,.half,.three{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}.hb{grid-template-columns:100px 1fr 46px}.links .row{grid-template-columns:1fr auto}.links .row b{grid-column:1/-1}}
+</style>
+</head>
+<body>
+
+<div class="gate" id="gate" hidden>
+  <form id="gateForm">
+    <h2>لوحة أداء منصة رتّل</h2>
+    <p>أدخل مفتاح الدخول للوحة.</p>
+    <input id="keyInput" type="password" autocomplete="current-password" aria-label="مفتاح الدخول">
+    <button type="submit">دخول</button>
+    <div class="err" id="gateErr"></div>
+  </form>
+</div>
+
+<div class="top">
+  <div class="wrap">
+    <div class="top-row">
+      <div class="brand">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#d4af5a" stroke-width="4"><rect x="18" y="18" width="64" height="64"/><rect x="18" y="18" width="64" height="64" transform="rotate(45 50 50)"/></g><circle cx="50" cy="50" r="17" fill="#d4af5a"/><path d="M38 55c4-6 8-9 12-9s8 3 12 9" stroke="#0b3d2e" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M50 46v13" stroke="#0b3d2e" stroke-width="3.5" stroke-linecap="round"/></svg>
+        <div><b>رتّل</b><small>لوحة الأداء والتسويق</small></div>
+      </div>
+      <div class="weeknav">
+        <button id="prevW" aria-label="الأسبوع السابق">›</button>
+        <span id="weekLbl">…</span>
+        <button id="nextW" aria-label="الأسبوع التالي">‹</button>
+      </div>
+      <div class="actions">
+        <button class="btn" id="refresh">تحديث</button>
+        <a class="btn" href="/" style="text-decoration:none">الموقع</a>
+      </div>
+    </div>
+    <div class="title">
+      <h1>تقرير الأسبوع</h1>
+      <p id="updated">البيانات حقيقية من زيارات الموقع وتتحدث مباشرة. الأسبوع يبدأ يوم الأحد.</p>
+    </div>
+  </div>
+</div>
+
+<main class="wrap" id="app">
+  <div class="card loading" id="loading">جاري تحميل البيانات…</div>
+  <div id="content" hidden>
+
+    <div class="grid kpis" id="kpis"></div>
+
+    <section class="grid two">
+      <div class="card">
+        <h2>الزيارات اليومية هذا الأسبوع</h2>
+        <p class="sub">عدد الزيارات وعدد الزوار في كل يوم.</p>
+        <div class="legend"><span><i style="background:var(--s1)"></i>الزيارات</span><span><i style="background:var(--s2)"></i>الزوار</span></div>
+        <div class="chart" id="dailyChart"></div>
+      </div>
+      <div class="card">
+        <h2>الزيارات أسبوعياً</h2>
+        <p class="sub">آخر ١٢ أسبوعاً، والعمود الأخير هو الأسبوع المعروض.</p>
+        <div class="chart" id="weeklyChart"></div>
+      </div>
+    </section>
+
+    <div class="sec-title"><h2>من أين يأتي الزوار؟</h2></div>
+    <p class="sec-desc">مصادر الزيارات هذا الأسبوع. «مباشر» تعني أن الزائر كتب الرابط أو فتحه من تطبيق لا يرسل مصدره، مثل واتساب غالباً، ولهذا استخدم روابط التتبع في الأسفل عند النشر.</p>
+    <section class="grid three">
+      <div class="card"><h2>مصادر الزيارات</h2><p class="sub">كل المصادر مرتبة حسب العدد.</p><div id="sources"></div></div>
+      <div class="card"><h2>الدول</h2><p class="sub">حسب موقع الزائر.</p><div id="countries"></div></div>
+      <div class="card"><h2>المدن</h2><p class="sub">أعلى المدن زيارة.</p><div id="cities"></div></div>
+    </section>
+
+    <div class="sec-title"><h2>من الزيارة إلى الاشتراك</h2></div>
+    <section class="grid two">
+      <div class="card funnel"><h2>مسار التحويل</h2><p class="sub">كم زائراً وصل لكل مرحلة هذا الأسبوع، والنسبة من إجمالي الزوار.</p><div id="funnel"></div></div>
+      <div class="card"><h2>نوع الاشتراك والتواصل</h2><p class="sub">الطلبات المرسلة والضغطات على أزرار واتساب.</p><div id="cycles"></div></div>
+    </section>
+    <section class="grid half">
+      <div class="card"><h2>الطلبات حسب الباقة</h2><p class="sub">عدد الطلبات المرسلة عبر واتساب لكل باقة.</p><div id="orders"></div></div>
+      <div class="card"><h2>الباقات الأكثر اهتماماً</h2><p class="sub">عدد مرات اختيار كل باقة، حتى لو لم يُرسل الطلب.</p><div id="picks"></div></div>
+    </section>
+    <section class="grid half">
+      <div class="card"><h2>أوقات الزيارة</h2><p class="sub">الزيارات حسب ساعة اليوم بتوقيت السعودية، وتفيدك في اختيار وقت النشر.</p><div class="chart" id="hoursChart"></div></div>
+      <div class="card"><h2>الأجهزة</h2><p class="sub">نوع الجهاز الذي فُتح منه الموقع.</p><div id="devices"></div></div>
+    </section>
+
+    <div class="sec-title"><h2>محركات البحث والذكاء الاصطناعي</h2></div>
+    <p class="sec-desc">زيارات زواحف قوقل وبينق ومساعدات الذكاء الاصطناعي للموقع هذا الأسبوع. كلما زارت الموقع أكثر، فهذا يعني أنها تقرأ محتواه وتحدّث فهرستها له.</p>
+    <section class="grid half">
+      <div class="card"><h2>زيارات الزواحف</h2><p class="sub">عدد مرات قراءة الموقع من كل زاحف.</p><div id="bots"></div></div>
+      <div class="card"><h2>زوار قادمون من البحث والذكاء الاصطناعي</h2><p class="sub">أشخاص حقيقيون دخلوا الموقع من نتائج البحث أو من إجابة مساعد ذكي.</p><div id="aiRefs"></div></div>
+    </section>
+
+    <div class="sec-title"><h2>صحة السيو والجيو</h2></div>
+    <p class="sec-desc">فحص مباشر للصفحة الرئيسية في كل مرة تفتح فيها اللوحة.</p>
+    <section class="grid half">
+      <div class="card"><h2>فحص السيو التقني</h2><p class="sub">ما يحتاجه قوقل ليفهم الصفحة ويعرضها بشكل جيد.</p><div id="seoScore"></div><ul class="checks" id="seoChecks"></ul></div>
+      <div class="card"><h2>جاهزية الذكاء الاصطناعي</h2><p class="sub">ما يحتاجه ChatGPT وGemini وPerplexity ليقترحوا المنصة في إجاباتهم.</p><div id="geoScore"></div><ul class="checks" id="geoChecks"></ul></div>
+    </section>
+
+    <div class="sec-title"><h2>الكلمات المفتاحية</h2></div>
+    <p class="sec-desc">العبارات التي نستهدف الظهور بها، ومدى تغطية الصفحة لكل عبارة. الترتيب الفعلي في قوقل وعدد مرات الظهور يظهران بعد ربط قوقل سيرش كونسول.</p>
+    <section class="grid two">
+      <div class="card"><h2>الكلمات المستهدفة</h2><p class="sub">«التغطية» تعني عدد مرات ورود العبارة أو كلماتها الأساسية في نص الصفحة.</p><div style="overflow-x:auto"><table id="kwTable"></table></div></div>
+      <div class="card">
+        <h2>ترتيب قوقل الفعلي</h2>
+        <p class="sub">غير مربوط بعد.</p>
+        <div class="note"><b>لماذا لا تظهر كلمات البحث هنا؟</b> قوقل لا يرسل للمواقع الكلمات التي بحث بها الزائر. الطريقة الوحيدة لمعرفتها هي أداة قوقل المجانية «سيرش كونسول»، وتعرض لك كل كلمة وعدد مرات ظهور الموقع لها وترتيبه.</div>
+        <ol class="steps" style="margin-top:12px">
+          <li>افتح <a href="https://search.google.com/search-console" target="_blank" rel="noopener">قوقل سيرش كونسول</a> بحسابك في قوقل.</li>
+          <li>اختر «بادئة عنوان URL» واكتب رابط الموقع.</li>
+          <li>اختر طريقة التحقق «علامة HTML» وانسخ الرمز وأرسله لي لأضيفه للموقع.</li>
+          <li>بعد التحقق أرسل خريطة الموقع: <code style="direction:ltr">sitemap.xml</code></li>
+          <li>كرر نفس الخطوات في «بينق ويب ماستر» لأن ChatGPT يعتمد على نتائج بينق.</li>
+        </ol>
+      </div>
+    </section>
+
+    <div class="sec-title"><h2>التسويق</h2></div>
+    <section class="grid two">
+      <div class="card links">
+        <h2>روابط التتبع للنشر</h2>
+        <p class="sub">انشر رابط الموقع بهذه الروابط في كل منصة، ليظهر لك في اللوحة بالضبط كم زائراً جاء منها.</p>
+        <div id="utmLinks"></div>
+      </div>
+      <div class="card plan">
+        <h2>خطة التسويق لهذا الأسبوع</h2>
+        <p class="sub">علّم على المهمة إذا أنجزتها، والعلامات تُحفظ لكل أسبوع على حدة.</p>
+        <ul id="tasks"></ul>
+      </div>
+    </section>
+
+    <p class="sec-desc" style="margin-top:28px;text-align:center" id="ownerNote"></p>
+  </div>
+</main>
+
+<script>
+(function(){
+  'use strict';
+  var AR = '٠١٢٣٤٥٦٧٨٩';
+  function ar(n){ return String(n).replace(/\d/g, function(d){ return AR[d]; }); }
+  function num(n){ n = Math.round(n||0); return ar(n.toLocaleString('en-US').replace(/,/g,'٬')); }
+  function pct(a,b){ return b ? ar((Math.round(a/b*1000)/10).toString()) + '٪' : '—'; }
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  var DAYS = ['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+  var MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  var SRC = { google:'بحث قوقل', bing:'بحث بينق', search_other:'محركات بحث أخرى', ai:'الذكاء الاصطناعي', whatsapp:'واتساب', snapchat:'سناب شات',
+    instagram:'إنستقرام', tiktok:'تيك توك', x:'إكس (تويتر)', facebook:'فيسبوك', youtube:'يوتيوب', telegram:'تيليجرام', direct:'مباشر', other:'مواقع أخرى' };
+  var CITY = { 'Riyadh':'الرياض','Jeddah':'جدة','Mecca':'مكة المكرمة','Makkah':'مكة المكرمة','Medina':'المدينة المنورة','Madinah':'المدينة المنورة',
+    'Dammam':'الدمام','Khobar':'الخبر','Al Khobar':'الخبر','Dhahran':'الظهران','Taif':'الطائف','Tabuk':'تبوك','Abha':'أبها','Buraidah':'بريدة','Buraydah':'بريدة',
+    'Hail':'حائل','Jazan':'جازان','Jizan':'جازان','Najran':'نجران','Hofuf':'الهفوف','Al Hofuf':'الهفوف','Al Mubarraz':'المبرز','Yanbu':'ينبع','Khamis Mushait':'خميس مشيط',
+    'Jubail':'الجبيل','Al Jubail':'الجبيل','Qatif':'القطيف','Al Kharj':'الخرج','Unaizah':'عنيزة','Sakaka':'سكاكا','Arar':'عرعر','Al Bahah':'الباحة','Hafar Al-Batin':'حفر الباطن',
+    'Dubai':'دبي','Abu Dhabi':'أبوظبي','Sharjah':'الشارقة','Kuwait City':'مدينة الكويت','Doha':'الدوحة','Manama':'المنامة','Muscat':'مسقط','Cairo':'القاهرة','Amman':'عمّان' };
+  var BOTGROUP = { Googlebot:'بحث', Bingbot:'بحث', YandexBot:'بحث', DuckDuckBot:'بحث', Applebot:'بحث',
+    'OAI-SearchBot':'ذكاء اصطناعي', 'ChatGPT-User':'ذكاء اصطناعي', GPTBot:'ذكاء اصطناعي', ClaudeBot:'ذكاء اصطناعي', PerplexityBot:'ذكاء اصطناعي', Bytespider:'ذكاء اصطناعي', CCBot:'ذكاء اصطناعي',
+    Meta:'معاينة رابط', WhatsApp:'معاينة رابط', Twitterbot:'معاينة رابط', Snapchat:'معاينة رابط' };
+  var BOTNAME = { Googlebot:'قوقل', Bingbot:'بينق', YandexBot:'ياندكس', DuckDuckBot:'دك دك قو', Applebot:'آبل',
+    'OAI-SearchBot':'بحث ChatGPT', 'ChatGPT-User':'ChatGPT (طلب مستخدم)', GPTBot:'تدريب OpenAI', ClaudeBot:'Claude', PerplexityBot:'Perplexity', Bytespider:'بايت دانس', CCBot:'Common Crawl',
+    Meta:'ميتا (فيسبوك وإنستقرام)', WhatsApp:'واتساب', Twitterbot:'إكس', Snapchat:'سناب شات' };
+  var PLANS = ['باقة البداية','باقة المراجعة والتثبيت','باقة الحفظ','باقة الإتقان'];
+  var regionName; try{ regionName = new Intl.DisplayNames(['ar'], {type:'region'}); }catch(e){ regionName = null; }
+  function country(c){ if(!c) return 'غير معروف'; try{ return regionName ? regionName.of(c) : c; }catch(e){ return c; } }
+
+  /* ===== المفتاح ===== */
+  try{ localStorage.setItem('r_owner','1'); }catch(e){}
+  var KEY = '';
+  try{
+    var m = location.hash.match(/key=([^&]+)/);
+    if(m){ localStorage.setItem('r_key', decodeURIComponent(m[1])); history.replaceState(null,'',location.pathname); }
+    KEY = localStorage.getItem('r_key') || '';
+  }catch(e){}
+  var gate = document.getElementById('gate');
+  document.getElementById('gateForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    KEY = document.getElementById('keyInput').value.trim();
+    try{ localStorage.setItem('r_key', KEY); }catch(err){}
+    load();
+  });
+
+  /* ===== التواريخ ===== */
+  function iso(d){ return d.toISOString().slice(0,10); }
+  function addDays(s,n){ var d = new Date(s+'T12:00:00Z'); d.setUTCDate(d.getUTCDate()+n); return iso(d); }
+  function dow(s){ return new Date(s+'T12:00:00Z').getUTCDay(); }
+  function weekStart(s){ return addDays(s, -dow(s)); }
+  function shortDate(s){ var d = new Date(s+'T12:00:00Z'); return ar(d.getUTCDate()) + ' ' + MONTHS[d.getUTCMonth()]; }
+
+  var DATA = null, TODAY = null, WEEK = null;
+
+  function load(){
+    document.getElementById('loading').hidden = false;
+    fetch('/api/stats?days=91', { headers:{'x-dashboard-key':KEY}, cache:'no-store' })
+      .then(function(r){
+        if(r.status === 401){ gate.hidden = false; document.getElementById('gateErr').textContent = KEY ? 'المفتاح غير صحيح.' : ''; throw 'auth'; }
+        if(!r.ok) throw 'err';
+        return r.json();
+      })
+      .then(function(j){
+        gate.hidden = true; DATA = j.days; TODAY = j.today;
+        if(!WEEK) WEEK = weekStart(TODAY);
+        document.getElementById('loading').hidden = true;
+        document.getElementById('content').hidden = false;
+        render();
+      })
+      .catch(function(e){
+        if(e !== 'auth'){ document.getElementById('loading').textContent = 'تعذّر تحميل البيانات. حاول التحديث بعد قليل.'; }
+      });
+  }
+
+  /* ===== التجميع ===== */
+  function blank(){ return {views:0,visitors:0,newVisitors:0,sources:{},refHosts:{},devices:{},countries:{},cities:{},landing:{},campaigns:{},plansView:0,picks:{},orders:0,ordersByPlan:{},cycles:{},revenue:0,clicks:{},bots:{},botPaths:{},hours:{}}; }
+  function merge(a,b){
+    if(!b) return a;
+    ['views','visitors','newVisitors','plansView','orders','revenue'].forEach(function(k){ a[k] += b[k]||0; });
+    ['sources','refHosts','devices','countries','cities','landing','campaigns','picks','ordersByPlan','cycles','clicks','bots','botPaths','hours'].forEach(function(k){
+      var o = b[k]||{}; for(var x in o) a[k][x] = (a[k][x]||0) + o[x];
+    });
+    return a;
+  }
+  function range(start, n){ var t = blank(); for(var i=0;i<n;i++) merge(t, DATA[addDays(start,i)]); return t; }
+  function sumSearch(s){ return (s.google||0)+(s.bing||0)+(s.search_other||0); }
+
+  /* ===== العرض ===== */
+  function render(){
+    var end = addDays(WEEK, 6);
+    var cur = range(WEEK, 7), prev = range(addDays(WEEK,-7), 7);
+    var isCurrent = WEEK === weekStart(TODAY);
+    document.getElementById('weekLbl').innerHTML = (isCurrent ? 'الأسبوع الحالي' : 'أسبوع ' + shortDate(WEEK)) + '<small>' + shortDate(WEEK) + ' – ' + shortDate(end) + '</small>';
+    document.getElementById('nextW').disabled = isCurrent;
+    document.getElementById('prevW').disabled = addDays(WEEK,-7) < addDays(TODAY,-90);
+    document.getElementById('updated').textContent = 'آخر تحديث: ' + new Date().toLocaleTimeString('ar-SA',{hour:'2-digit',minute:'2-digit'}) + '. البيانات حقيقية من زيارات الموقع، والأسبوع يبدأ يوم الأحد.';
+
+    kpis(cur, prev, isCurrent);
+    daily(WEEK);
+    weekly();
+    hbars('sources', toList(cur.sources, function(k){ return SRC[k]||k; }));
+    hbars('countries', toList(cur.countries, country), 8);
+    hbars('cities', toList(cur.cities, function(k){ return CITY[k]||k; }), 8);
+    funnel(cur);
+    cycles(cur);
+    hbars('orders', PLANS.map(function(p){ return [p, cur.ordersByPlan[p]||0]; }), 0, true);
+    hbars('picks', PLANS.map(function(p){ return [p, cur.picks[p]||0]; }), 0, true);
+    hours(cur);
+    hbars('devices', toList(cur.devices, function(k){ return k; }));
+    bots(cur);
+    aiRefs(cur);
+    tasks();
+  }
+
+  function toList(o, label){ var a = []; for(var k in o) a.push([label(k), o[k]]); a.sort(function(x,y){ return y[1]-x[1]; }); return a; }
+
+  function delta(c,p){
+    if(!p && !c) return '<span class="dl">لا تغيير</span>';
+    if(!p) return '<span class="dl up">▲ جديد هذا الأسبوع</span>';
+    var d = (c-p)/p*100, r = ar(Math.abs(Math.round(d)));
+    if(Math.round(d) === 0) return '<span class="dl">مثل الأسبوع الماضي</span>';
+    return d > 0 ? '<span class="dl up">▲ ' + r + '٪ عن الأسبوع الماضي</span>' : '<span class="dl down">▼ ' + r + '٪ عن الأسبوع الماضي</span>';
+  }
+  function kpis(c, p){
+    var conv = c.visitors ? c.orders/c.visitors*100 : 0, pconv = p.visitors ? p.orders/p.visitors*100 : 0;
+    var aiC = (c.sources.ai||0), aiP = (p.sources.ai||0);
+    var items = [
+      ['الزيارات', num(c.views), delta(c.views, p.views)],
+      ['الزوار', num(c.visitors), delta(c.visitors, p.visitors)],
+      ['من محركات البحث', num(sumSearch(c.sources)), delta(sumSearch(c.sources), sumSearch(p.sources))],
+      ['من الذكاء الاصطناعي', num(aiC), delta(aiC, aiP)],
+      ['طلبات الاشتراك', num(c.orders), delta(c.orders, p.orders)],
+      ['معدل التحويل', c.visitors ? ar((Math.round(conv*10)/10).toString()) + '٪' : '—', '<span class="dl">طلبات ÷ زوار' + (p.visitors ? '، الأسبوع الماضي ' + ar((Math.round(pconv*10)/10).toString()) + '٪' : '') + '</span>']
+    ];
+    document.getElementById('kpis').innerHTML = items.map(function(i){
+      return '<div class="card kpi"><div class="lbl">' + i[0] + '</div><div class="val">' + i[1] + '</div>' + i[2] + '</div>';
+    }).join('');
+  }
+
+  /* ===== رسم الخطوط ===== */
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  function niceMax(v){ if(v <= 4) return 4; var p = Math.pow(10, Math.floor(Math.log10(v))), n = v/p; var m = n<=1?1:n<=2?2:n<=5?5:10; return m*p; }
+  function tipFor(el){ var t = el.querySelector('.tip'); if(!t){ t = document.createElement('div'); t.className = 'tip'; el.appendChild(t); } return t; }
+
+  function lineChart(el, labels, series, opts){
+    var W = 640, H = 240, L = 12, R = 40, T = 16, B = 30;
+    var n = labels.length, max = niceMax(Math.max.apply(null, series.reduce(function(a,s){ return a.concat(s.data); }, [1])));
+    function x(i){ return W - R - (n===1 ? (W-L-R)/2 : i*(W-L-R)/(n-1)); }   // من اليمين إلى اليسار
+    function y(v){ return T + (H-T-B) * (1 - v/max); }
+    var h = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(opts.title) + '">';
+    for(var g=0; g<=4; g++){ var gv = max*g/4, gy = y(gv); h += '<line class="gl" x1="' + L + '" x2="' + (W-R) + '" y1="' + gy + '" y2="' + gy + '"/><text class="ax" x="' + (W-R+8) + '" y="' + (gy+4) + '" text-anchor="start">' + num(gv) + '</text>'; }
+    labels.forEach(function(lb,i){ h += '<text class="ax" x="' + x(i) + '" y="' + (H-8) + '" text-anchor="middle">' + lb + '</text>'; });
+    var lastIdx = opts.lastIdx == null ? n-1 : opts.lastIdx;
+    series.forEach(function(s){
+      var pts = s.data.slice(0, lastIdx+1).map(function(v,i){ return x(i) + ',' + y(v); }).join(' ');
+      if(s.area) h += '<polygon fill="' + s.color + '" opacity=".1" points="' + x(0) + ',' + y(0) + ' ' + pts + ' ' + x(lastIdx) + ',' + y(0) + '"/>';
+      h += '<polyline fill="none" stroke="' + s.color + '" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="' + pts + '"/>';
+      h += '<circle cx="' + x(lastIdx) + '" cy="' + y(s.data[lastIdx]) + '" r="4.5" fill="' + s.color + '" stroke="#fff" stroke-width="2"/>';
+    });
+    // تسميات النهاية
+    var ends = series.map(function(s){ return { y: y(s.data[lastIdx]), v: s.data[lastIdx], c: s.color }; }).sort(function(a,b){ return a.y-b.y; });
+    for(var e=1; e<ends.length; e++) if(ends[e].y - ends[e-1].y < 14) ends[e].y = ends[e-1].y + 14;
+    ends.forEach(function(en){ h += '<text x="' + (x(lastIdx)-10) + '" y="' + (en.y+4) + '" text-anchor="end" style="font:700 12px Tajawal;fill:#1f2a25">' + num(en.v) + '</text>'; });
+    h += '<line id="xh" class="gl" stroke="#c9c1ad" y1="' + T + '" y2="' + (H-B) + '" style="display:none"/>';
+    h += '<rect x="' + L + '" y="0" width="' + (W-L-R) + '" height="' + H + '" fill="transparent" class="hit"/></svg>';
+    el.innerHTML = h;
+    var svg = el.querySelector('svg'), tip = tipFor(el), xh = svg.querySelector('#xh');
+    svg.querySelector('.hit').addEventListener('mousemove', function(ev){
+      var r = svg.getBoundingClientRect(), sx = (ev.clientX - r.left) * W / r.width;
+      var i = n===1 ? 0 : Math.round((W - R - sx) / ((W-L-R)/(n-1))); i = Math.max(0, Math.min(lastIdx, i));
+      xh.setAttribute('x1', x(i)); xh.setAttribute('x2', x(i)); xh.style.display = '';
+      tip.innerHTML = '<b>' + opts.full[i] + '</b>' + series.map(function(s){ return '<div><i style="background:' + s.color + '"></i>' + s.name + ': ' + num(s.data[i]) + '</div>'; }).join('');
+      tip.style.display = 'block';
+      var px = x(i) * r.width / W; tip.style.left = Math.min(r.width - tip.offsetWidth, Math.max(0, px - tip.offsetWidth/2)) + 'px'; tip.style.top = '0px';
+    });
+    svg.querySelector('.hit').addEventListener('mouseleave', function(){ tip.style.display = 'none'; xh.style.display = 'none'; });
+    tableView(el, ['اليوم'].concat(series.map(function(s){ return s.name; })), opts.full.map(function(f,i){ return [f].concat(series.map(function(s){ return num(s.data[i]); })); }));
+  }
+
+  function tableView(el, head, rows){
+    var d = document.createElement('details'); d.className = 'tv';
+    d.innerHTML = '<summary>عرض البيانات كجدول</summary><table><thead><tr>' + head.map(function(h){ return '<th>' + h + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      rows.map(function(r){ return '<tr>' + r.map(function(c,i){ return i ? '<td class="num">' + c + '</td>' : '<td>' + c + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>';
+    el.appendChild(d);
+  }
+
+  function daily(start){
+    var days = [], full = [], v = [], u = [];
+    for(var i=0;i<7;i++){ var d = addDays(start,i), o = DATA[d]||{}; days.push(DAYS[dow(d)].replace('ال','')); full.push(DAYS[dow(d)] + ' ' + shortDate(d)); v.push(o.views||0); u.push(o.visitors||0); }
+    var last = 6; for(var k=0;k<7;k++) if(addDays(start,k) === TODAY){ last = k; }
+    if(start > TODAY) last = 0;
+    lineChart(document.getElementById('dailyChart'), days, [
+      {name:'الزيارات', color:'#11875f', data:v, area:true},
+      {name:'الزوار', color:'#b07d1a', data:u}
+    ], {title:'الزيارات اليومية', full:full, lastIdx:last});
+  }
+
+  /* ===== أعمدة ===== */
+  function columns(el, labels, full, values, opts){
+    var W = 640, H = 240, L = 12, R = 40, T = 22, B = 30, n = values.length, max = niceMax(Math.max.apply(null, values.concat([1])));
+    var slot = (W-L-R)/n, bw = Math.min(24, slot*0.6);
+    function y(v){ return T + (H-T-B) * (1 - v/max); }
+    var h = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(opts.title) + '">';
+    for(var g=0; g<=4; g++){ var gv = max*g/4, gy = y(gv); h += '<line class="gl" x1="' + L + '" x2="' + (W-R) + '" y1="' + gy + '" y2="' + gy + '"/><text class="ax" x="' + (W-R+8) + '" y="' + (gy+4) + '">' + num(gv) + '</text>'; }
+    values.forEach(function(v,i){
+      var cx = W - R - slot*(i+0.5), top = y(v), base = y(0), hh = Math.max(0, base-top), r = Math.min(4, hh);
+      var col = opts.highlight === i ? '#11875f' : '#7fbfa7';
+      if(hh > 0) h += '<path d="M' + (cx-bw/2) + ',' + base + 'V' + (top+r) + 'Q' + (cx-bw/2) + ',' + top + ' ' + (cx-bw/2+r) + ',' + top + 'H' + (cx+bw/2-r) + 'Q' + (cx+bw/2) + ',' + top + ' ' + (cx+bw/2) + ',' + (top+r) + 'V' + base + 'Z" fill="' + col + '"/>';
+      if(opts.labelEvery ? i % opts.labelEvery === 0 || i === n-1 : true) h += '<text class="ax" x="' + cx + '" y="' + (H-8) + '" text-anchor="middle">' + labels[i] + '</text>';
+      if(opts.highlight === i && v) h += '<text x="' + cx + '" y="' + (top-6) + '" text-anchor="middle" style="font:700 12px Tajawal;fill:#1f2a25">' + num(v) + '</text>';
+      h += '<rect class="hitc" data-i="' + i + '" x="' + (cx-slot/2) + '" y="' + T + '" width="' + slot + '" height="' + (H-T-B) + '" fill="transparent"/>';
+    });
+    h += '</svg>';
+    el.innerHTML = h;
+    var svg = el.querySelector('svg'), tip = tipFor(el);
+    svg.querySelectorAll('.hitc').forEach(function(rc){
+      rc.addEventListener('mousemove', function(){
+        var i = +rc.dataset.i, r = svg.getBoundingClientRect();
+        tip.innerHTML = '<b>' + full[i] + '</b>' + opts.name + ': ' + num(values[i]);
+        tip.style.display = 'block';
+        var px = (W - R - slot*(i+0.5)) * r.width / W; tip.style.left = Math.min(r.width - tip.offsetWidth, Math.max(0, px - tip.offsetWidth/2)) + 'px'; tip.style.top = '0px';
+      });
+      rc.addEventListener('mouseleave', function(){ tip.style.display = 'none'; });
+    });
+    tableView(el, [opts.col, opts.name], full.map(function(f,i){ return [f, num(values[i])]; }));
+  }
+
+  function weekly(){
+    var labels = [], full = [], vals = [];
+    for(var i=11;i>=0;i--){
+      var ws = addDays(WEEK, -7*i), t = range(ws, 7);
+      labels.push(shortDate(ws).split(' ')[0] + '/' + ar(new Date(ws+'T12:00:00Z').getUTCMonth()+1));
+      full.push('أسبوع ' + shortDate(ws)); vals.push(t.views);
+    }
+    columns(document.getElementById('weeklyChart'), labels, full, vals, {title:'الزيارات أسبوعياً', name:'الزيارات', col:'الأسبوع', highlight:11, labelEvery:2});
+  }
+
+  function hours(c){
+    var labels = [], full = [], vals = [];
+    for(var hr=0; hr<24; hr++){ var k = (hr<10?'0':'') + hr; vals.push(c.hours[k]||0); labels.push(ar(hr)); full.push('الساعة ' + ar(hr) + ':٠٠'); }
+    var best = vals.indexOf(Math.max.apply(null, vals));
+    columns(document.getElementById('hoursChart'), labels, full, vals, {title:'الزيارات حسب الساعة', name:'الزيارات', col:'الساعة', highlight: vals[best] ? best : -1, labelEvery:3});
+  }
+
+  /* ===== أشرطة أفقية ===== */
+  function hbars(id, list, limit, keepZero){
+    var el = document.getElementById(id);
+    if(!keepZero) list = list.filter(function(x){ return x[1] > 0; });
+    if(limit && list.length > limit){ var rest = list.slice(limit).reduce(function(a,x){ return a + x[1]; }, 0); list = list.slice(0, limit); if(rest) list.push(['أخرى', rest]); }
+    if(!list.length || !list.some(function(x){ return x[1] > 0; })){ el.innerHTML = keepZero && list.length ? barsHtml(list) : '<div class="empty">لا توجد بيانات هذا الأسبوع بعد.</div>'; return; }
+    el.innerHTML = barsHtml(list);
+  }
+  function barsHtml(list){
+    var max = Math.max.apply(null, list.map(function(x){ return x[1]; }).concat([1]));
+    return '<div class="hbars">' + list.map(function(x){
+      return '<div class="hb" title="' + esc(x[0]) + ': ' + num(x[1]) + '"><span class="n">' + esc(x[0]) + '</span><span class="t"><span class="' + (x[1] ? '' : 'zero') + '" style="width:' + (x[1]/max*100) + '%"></span></span><span class="v">' + num(x[1]) + '</span></div>';
+    }).join('') + '</div>';
+  }
+
+  function funnel(c){
+    var steps = [['الزوار', c.visitors], ['شاهدوا الباقات', c.plansView], ['اختاروا باقة', sumObj(c.picks)], ['أرسلوا طلب اشتراك', c.orders]];
+    var base = c.visitors || 0, max = Math.max(1, base, c.plansView);
+    var el = document.getElementById('funnel');
+    if(!c.views){ el.innerHTML = '<div class="empty">لا توجد زيارات هذا الأسبوع بعد.</div>'; return; }
+    el.innerHTML = '<div class="hbars">' + steps.map(function(s){
+      return '<div class="hb"><span class="n">' + s[0] + '</span><span class="t"><span style="width:' + (s[1]/max*100) + '%"></span></span><span class="v">' + num(s[1]) + ' <small>' + pct(s[1], base) + '</small></span></div>';
+    }).join('') + '</div>';
+  }
+  function sumObj(o){ var t = 0; for(var k in o) t += o[k]; return t; }
+
+  function cycles(c){
+    var rows = [
+      ['اشتراكات شهرية', c.cycles['شهري']||0], ['اشتراكات سنوية', c.cycles['سنوي']||0],
+      ['قيمة الطلبات المرسلة', num(c.revenue) + ' ريال', true],
+      ['ضغطات «احجز حصة تجريبية»', c.clicks['حجز حصة تجريبية']||0], ['فتح نافذة واتساب', c.clicks['فتح نافذة واتساب']||0], ['ضغطات «ابدأ المحادثة»', c.clicks['ويدجت واتساب']||0]
+    ];
+    document.getElementById('cycles').innerHTML = '<table><tbody>' + rows.map(function(r){ return '<tr><td>' + r[0] + '</td><td class="num">' + (r[2] ? r[1] : num(r[1])) + '</td></tr>'; }).join('') + '</tbody></table>' +
+      '<p class="sub" style="margin-top:10px">القيمة مجموع أسعار الطلبات المرسلة، وليست مبالغ مدفوعة فعلاً.</p>';
+  }
+
+  function bots(c){
+    var el = document.getElementById('bots'), list = toList(c.bots, function(k){ return k; });
+    if(!list.length){ el.innerHTML = '<div class="empty">لم تُسجّل زيارات زواحف هذا الأسبوع بعد. تبدأ عادة خلال أيام من تسجيل الموقع في قوقل سيرش كونسول.</div>'; return; }
+    el.innerHTML = '<table><thead><tr><th>الزاحف</th><th>النوع</th><th>الزيارات</th></tr></thead><tbody>' + list.map(function(x){
+      return '<tr><td>' + esc(BOTNAME[x[0]]||x[0]) + '</td><td><span class="badge">' + (BOTGROUP[x[0]]||'أخرى') + '</span></td><td class="num">' + num(x[1]) + '</td></tr>';
+    }).join('') + '</tbody></table>';
+  }
+  function aiRefs(c){
+    var el = document.getElementById('aiRefs');
+    var rows = [['بحث قوقل', c.sources.google||0], ['بحث بينق', c.sources.bing||0], ['محركات بحث أخرى', c.sources.search_other||0], ['مساعدات الذكاء الاصطناعي', c.sources.ai||0]];
+    var hosts = [], aiHost = /chatgpt|openai|perplexity|gemini|copilot|claude|deepseek|grok|meta\.ai|you\.com/;
+    for(var k in c.refHosts) if(aiHost.test(k)) hosts.push([k, c.refHosts[k]]);
+    hosts.sort(function(a,b){ return b[1]-a[1]; });
+    el.innerHTML = barsHtml(rows) + (hosts.length ? '<table style="margin-top:14px"><thead><tr><th>المساعد</th><th>الزوار</th></tr></thead><tbody>' + hosts.map(function(h){ return '<tr><td style="direction:ltr;text-align:right">' + esc(h[0]) + '</td><td class="num">' + num(h[1]) + '</td></tr>'; }).join('') + '</tbody></table>' : '');
+  }
+
+  /* ===== فحص السيو والجيو ===== */
+  function norm(t){ return String(t).replace(/[ً-ْـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/\s+/g,' ').toLowerCase(); }
+  var KW = [
+    ['تحفيظ قرآن خصوصي', 'أساسية', 'عالية'],
+    ['تحفيظ القرآن عن بعد', 'أساسية', 'عالية'],
+    ['معلم قرآن خصوصي', 'أساسية', 'عالية'],
+    ['تحفيظ القرآن اونلاين', 'أساسية', 'عالية'],
+    ['معلم قرآن اونلاين', 'أساسية', 'عالية'],
+    ['تحفيظ قرآن للاطفال', 'أساسية', 'عالية'],
+    ['تعليم التجويد', 'داعمة', 'متوسطة'],
+    ['تصحيح التلاوة', 'داعمة', 'متوسطة'],
+    ['حلقات تحفيظ القرآن', 'داعمة', 'متوسطة'],
+    ['القاعدة النورانية', 'داعمة', 'متوسطة'],
+    ['مراجعة وتثبيت الحفظ', 'داعمة', 'متوسطة'],
+    ['سعر تحفيظ القرآن الخصوصي', 'شرائية', 'عالية'],
+    ['حصة تجريبية مجانية تحفيظ قرآن', 'شرائية', 'متوسطة'],
+    ['منصة تحفيظ قرآن', 'أساسية', 'عالية'],
+    ['تحفيظ القرآن للكبار', 'داعمة', 'متوسطة'],
+    ['منصة رتل', 'العلامة', 'عالية']
+  ];
+  var SYN = { 'اونلاين':['اونلاين','عن بعد','مكالمه فيديو'], 'عن بعد':['عن بعد','اونلاين'], 'قرآن':['قران','القران'], 'القرآن':['القران','قران'], 'للاطفال':['للاطفال','الاطفال'], 'خصوصي':['خصوصي','الخصوصي','فرديه'] };
+  function coverage(text, phrase){
+    var t = norm(text), p = norm(phrase);
+    var exact = t.split(p).length - 1;
+    var words = p.split(' ').filter(function(w){ return w.length > 2; });
+    var hit = words.filter(function(w){ var alts = (SYN[w] || [w]).map(norm); return alts.some(function(a){ return t.indexOf(a) > -1; }); }).length;
+    return { exact: exact, ratio: words.length ? hit/words.length : 0 };
+  }
+  function checkList(id, scoreId, items){
+    var ok = items.filter(function(i){ return i[1] === 'ok'; }).length, wa = items.filter(function(i){ return i[1] === 'wa'; }).length;
+    var score = Math.round((ok + wa*0.5) / items.length * 100);
+    document.getElementById(scoreId).innerHTML = '<div class="score"><b>' + ar(score) + '٪</b><div class="meter"><i style="width:' + score + '%"></i></div></div>';
+    document.getElementById(id).innerHTML = items.map(function(i){
+      var lbl = i[1] === 'ok' ? 'سليم' : i[1] === 'wa' ? 'يحتاج تحسين' : 'غير موجود';
+      return '<li><div>' + i[0] + (i[2] ? '<small>' + i[2] + '</small>' : '') + '</div><span class="st ' + i[1] + '">' + lbl + '</span></li>';
+    }).join('');
+  }
+  function audit(){
+    Promise.all(['/', '/robots.txt', '/sitemap.xml', '/llms.txt'].map(function(u){ return fetch(u, {cache:'no-store'}).then(function(r){ return r.ok ? r.text() : ''; }).catch(function(){ return ''; }); }))
+    .then(function(res){
+      var doc = new DOMParser().parseFromString(res[0], 'text/html');
+      var title = (doc.querySelector('title')||{}).textContent || '';
+      var desc = (doc.querySelector('meta[name="description"]')||{}).content || '';
+      var ld = []; doc.querySelectorAll('script[type="application/ld+json"]').forEach(function(s){ try{ var j = JSON.parse(s.textContent); (j['@graph']||[j]).forEach(function(x){ ld.push(x); }); }catch(e){} });
+      var types = ld.map(function(x){ return x['@type']; });
+      var faq = ld.filter(function(x){ return x['@type'] === 'FAQPage'; })[0];
+      var svc = ld.filter(function(x){ return x['@type'] === 'Service'; })[0];
+      var offers = svc && svc.hasOfferCatalog ? (svc.hasOfferCatalog.itemListElement||[]).length : 0;
+      var bodyClone = doc.body.cloneNode(true); bodyClone.querySelectorAll('script,style,svg').forEach(function(n){ n.remove(); });
+      var text = bodyClone.textContent.replace(/\s+/g,' ');
+      var words = text.trim().split(' ').length;
+      var h1 = doc.querySelectorAll('h1'), h2 = doc.querySelectorAll('h2');
+      var imgs = doc.querySelectorAll('img'), noAlt = [].filter.call(imgs, function(i){ return !i.alt; }).length;
+      var tl = title.length, dl = desc.length;
+      checkList('seoChecks', 'seoScore', [
+        ['عنوان الصفحة', tl >= 30 && tl <= 65 ? 'ok' : tl ? 'wa' : 'no', '«' + esc(title) + '» (' + ar(tl) + ' حرفاً، والمثالي بين ٣٠ و٦٥)'],
+        ['وصف الصفحة في نتائج البحث', dl >= 70 && dl <= 170 ? 'ok' : dl ? 'wa' : 'no', ar(dl) + ' حرفاً، والمثالي بين ٧٠ و١٦٠'],
+        ['عنوان رئيسي واحد (H1)', h1.length === 1 ? 'ok' : h1.length ? 'wa' : 'no', h1.length ? esc(h1[0].textContent.trim()) : ''],
+        ['عناوين فرعية منظمة (H2)', h2.length >= 4 ? 'ok' : 'wa', ar(h2.length) + ' عناوين'],
+        ['الرابط الأساسي (canonical)', doc.querySelector('link[rel="canonical"]') ? 'ok' : 'no'],
+        ['لغة الصفحة واتجاهها', doc.documentElement.lang === 'ar' && doc.documentElement.dir === 'rtl' ? 'ok' : 'no', 'عربي، من اليمين لليسار'],
+        ['صورة المشاركة في التواصل الاجتماعي', doc.querySelector('meta[property="og:image"]') ? 'ok' : 'no'],
+        ['ملف robots.txt', res[1] ? (/sitemap/i.test(res[1]) ? 'ok' : 'wa') : 'no', res[1] ? 'يسمح بالفهرسة ويشير لخريطة الموقع' : ''],
+        ['خريطة الموقع sitemap.xml', /<urlset/.test(res[2]) ? 'ok' : 'no'],
+        ['حجم المحتوى النصي', words >= 600 ? 'ok' : words >= 300 ? 'wa' : 'no', ar(words) + ' كلمة'],
+        ['وصف الصور', noAlt ? 'wa' : 'ok', imgs.length ? ar(noAlt) + ' صورة بلا وصف' : 'الرسومات مضمّنة في الصفحة'],
+        ['التحقق من قوقل سيرش كونسول', doc.querySelector('meta[name="google-site-verification"]') ? 'ok' : 'no', 'أرسل رمز التحقق لإضافته'],
+        ['النطاق الخاص', /netlify\.app$/.test(location.hostname) ? 'wa' : 'ok', /netlify\.app$/.test(location.hostname) ? 'الموقع على نطاق فرعي، والنطاق الخاص يقوّي الثقة والترتيب' : '']
+      ]);
+      checkList('geoChecks', 'geoScore', [
+        ['بيانات منظمة عن المنصة', types.indexOf('EducationalOrganization') > -1 ? 'ok' : 'no', 'اسم المنصة ووصفها ورقم التواصل'],
+        ['بيانات منظمة للخدمة والأسعار', offers ? 'ok' : 'no', offers ? ar(offers) + ' عرض سعر بالريال' : ''],
+        ['أسئلة وأجوبة منظمة', faq ? 'ok' : 'no', faq ? ar(faq.mainEntity.length) + ' سؤالاً' : ''],
+        ['الأسئلة الشائعة مكتوبة في الصفحة مباشرة', doc.querySelectorAll('#faqList .q').length ? 'ok' : 'no', 'تقرؤها الزواحف بدون تشغيل جافاسكربت'],
+        ['ملف llms.txt للذكاء الاصطناعي', /#/.test(res[3]) ? 'ok' : 'no', 'ملخص المنصة والباقات والأسعار'],
+        ['السماح لزواحف الذكاء الاصطناعي', /GPTBot[\s\S]*?Allow: \//.test(res[1]) && /PerplexityBot/.test(res[1]) ? 'ok' : 'wa', 'ChatGPT وClaude وPerplexity وGemini'],
+        ['الأسعار ظاهرة كنص', /٣٥٠/.test(text) ? 'ok' : 'wa', 'المساعدات الذكية تقتبس الأسعار من النص'],
+        ['مراجعات وآراء العملاء', types.indexOf('Review') > -1 || /AggregateRating/.test(res[0]) ? 'ok' : 'no', 'أضف آراء الطلاب الحقيقية عندما تتوفر'],
+        ['ذكر المنصة في مواقع أخرى', 'wa', 'الذكاء الاصطناعي يثق بالمنصات المذكورة في أدلة ومنتديات وحسابات تواصل']
+      ]);
+      document.getElementById('kwTable').innerHTML = '<thead><tr><th>العبارة</th><th>النوع</th><th>الأولوية</th><th>التغطية في الصفحة</th></tr></thead><tbody>' +
+        KW.map(function(k){
+          var c = coverage(text + ' ' + title + ' ' + desc, k[0]);
+          var st = c.exact ? '<span class="st ok">' + ar(c.exact) + ' مرة بالنص</span>' : c.ratio >= 1 ? '<span class="st wa">كلماتها موجودة</span>' : '<span class="st no">ضعيفة</span>';
+          return '<tr><td>' + k[0] + '</td><td><span class="badge">' + k[1] + '</span></td><td>' + k[2] + '</td><td>' + st + '</td></tr>';
+        }).join('') + '</tbody>';
+    });
+  }
+
+  /* ===== روابط التتبع ===== */
+  function utm(){
+    var base = location.origin + '/';
+    var ch = [['واتساب','whatsapp'],['سناب شات','snapchat'],['إنستقرام','instagram'],['تيك توك','tiktok'],['إكس','x'],['يوتيوب','youtube'],['تيليجرام','telegram']];
+    document.getElementById('utmLinks').innerHTML = ch.map(function(c){
+      var u = base + '?utm_source=' + c[1];
+      return '<div class="row"><b>' + c[0] + '</b><code>' + u + '</code><button class="copy" data-u="' + u + '">نسخ</button></div>';
+    }).join('');
+    document.querySelectorAll('.copy').forEach(function(b){
+      b.addEventListener('click', function(){
+        var done = function(){ b.textContent = 'تم النسخ'; setTimeout(function(){ b.textContent = 'نسخ'; }, 1500); };
+        if(navigator.clipboard) navigator.clipboard.writeText(b.dataset.u).then(done, done); else done();
+      });
+    });
+  }
+
+  /* ===== خطة الأسبوع ===== */
+  var TASKS = [
+    'انشر رابط واتساب للموقع في حالتك على واتساب مع آية أو فائدة قرآنية.',
+    'انشر مقطعاً قصيراً لتلاوة أو تصحيح خطأ شائع في التجويد على تيك توك وسناب شات وإنستقرام مع رابط التتبع.',
+    'اطلب من طالب أو ولي أمر راضٍ كتابة رأيه، لإضافته في الموقع كآراء عملاء.',
+    'شارك في مجموعة أو منتدى عن تحفيظ القرآن بإجابة مفيدة وأضف رابط المنصة.',
+    'اسأل ChatGPT أو Gemini: «أفضل منصة تحفيظ قرآن خصوصي عن بعد في السعودية» ولاحظ هل تظهر المنصة.',
+    'ابحث في قوقل عن «تحفيظ قرآن خصوصي عن بعد» وسجّل ترتيب المنصة.',
+    'راجع لوحة الأداء: أي مصدر جاب زوار أكثر؟ ركّز عليه الأسبوع القادم.'
+  ];
+  function tasks(){
+    var key = 'r_tasks_' + WEEK, saved = {};
+    try{ saved = JSON.parse(localStorage.getItem(key) || '{}'); }catch(e){}
+    var ul = document.getElementById('tasks');
+    ul.innerHTML = TASKS.map(function(t,i){ return '<li class="' + (saved[i] ? 'done' : '') + '"><input type="checkbox" id="t' + i + '" ' + (saved[i] ? 'checked' : '') + '><label for="t' + i + '"><span>' + t + '</span></label></li>'; }).join('');
+    ul.querySelectorAll('input').forEach(function(cb,i){
+      cb.addEventListener('change', function(){ saved[i] = cb.checked; cb.closest('li').classList.toggle('done', cb.checked); try{ localStorage.setItem(key, JSON.stringify(saved)); }catch(e){} });
+    });
+  }
+
+  document.getElementById('prevW').addEventListener('click', function(){ WEEK = addDays(WEEK,-7); render(); });
+  document.getElementById('nextW').addEventListener('click', function(){ WEEK = addDays(WEEK,7); render(); });
+  document.getElementById('refresh').addEventListener('click', function(){ load(); audit(); });
+  document.getElementById('ownerNote').textContent = 'زياراتك من هذا الجهاز لا تُحسب في الإحصائيات، حتى لا تتأثر الأرقام بزياراتك أنت.';
+
+  utm();
+  audit();
+  if(KEY) load(); else { gate.hidden = false; document.getElementById('loading').hidden = true; }
+})();
+</script>
+</body>
+</html>
