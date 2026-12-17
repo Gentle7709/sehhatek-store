@@ -41,7 +41,7 @@ POST_D, POST_P = 16.0, 2.5               # printed M16 post / lock ring / boss t
 SC_D, SC_P = 10.0, 2.0                   # printed M10 jaw screw
 
 # ---------------- ISO-profile thread generator (right-hand) -------------------
-def thread_cs(r_min, r_maj, n=360):
+def thread_cs(r_min, r_maj, n=96):
     pts = []
     for i in range(n):
         u = i / n                                   # fraction of one pitch
@@ -60,7 +60,7 @@ def thread(d, p, length, male=True, clr=0.0):
     else:
         r_maj, r_min = d / 2 + clr, (d - 1.0825 * p) / 2 + clr
     turns = length / p
-    return M.extrude(thread_cs(r_min, r_maj), length, max(int(turns * 72), 8), HAND * 360.0 * turns)
+    return M.extrude(thread_cs(r_min, r_maj), length, max(int(turns * 32), 8), HAND * 360.0 * turns)
 
 def knurled(r, h, n=18, cut=1.6):
     c = CS.circle(r, 128)
