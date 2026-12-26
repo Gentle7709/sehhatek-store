@@ -40,7 +40,7 @@ R_IN, R_OUT = BAY_W / 2, BAY_W / 2 + 6.0
 Y_DOOR, Y_TYMP = 4.0, 2.0
 PIERS = [-72.0, -24.0, 24.0, 72.0]
 Z_ROOF0, Z_ROOF1, Y_ROOF = 78.0, 88.0, -17.0
-CLR = 0.2
+CLR = 0.3                             # AD5X / PLA sliding clearance per side
 COL_Y, COL_TOP = -7.0, 44.0
 
 # ---------------- 3 FACADE -----------------------------------------------------
@@ -80,7 +80,7 @@ adds = []
 for p in PIERS:                                                    # imposts
     adds.append(box(p - 8, p + 8, Y_C - 1.0, Y_C + 0.01, Z_SPR - 0.5, Z_SPR + 2.5))
 adds.append(box(-CX, CX, Y_C - 0.8, Y_C + 0.01, 74.5, 77.5))        # band under the roof
-adds.append(box(-CX - 1, CX + 1, Y_C - 3.0, Y_C + 0.01, 88.0, 92.0))  # cornice
+adds.append(box(-CX - 1, CX + 1, Y_C - 3.0, Y_C + 0.01, 88.4, 92.0))  # cornice
 adds.append(box(-CX - 1, CX + 1, Y_C - 1.2, Y_C + 0.01, 92.0, 93.6))
 adds.append(box(-CX + 3, CX - 3, Y_C - 0.01, Y_B, Z_TOP_C - 6.01, Z_TOP_C - 2))
 adds.append(box(-CX + 1, CX - 1, Y_C - 1.5, Y_B, Z_TOP_C - 2.01, Z_TOP_C))
@@ -115,7 +115,7 @@ LAMP = poly([(-3.2, 24.0), (3.2, 24.0), (1.2, 29.2), (-1.2, 29.2)]) + rect(-0.45
 gold = box(POCKET[0] + CLR, POCKET[1] - CLR, Y_B + 0.05, Y_B + 2.0, POCKET[2] + CLR, POCKET[3] - CLR)
 for c in BAYS:
     x0, x1 = c - BAY_W / 2 + CLR, c + BAY_W / 2 - CLR
-    door = box(x0, x1, Y_DOOR, Y_B + 0.06, 0.2, Z_SPR - 0.1)
+    door = box(x0, x1, Y_DOOR, Y_B + 0.06, 0.2, Z_SPR - 0.4)
     door = door - box(x0 + 2.2, x1 - 2.2, Y_DOOR - 0.1, Y_DOOR + 0.7, 2.5, Z_SPR - 3)
     if c == 0.0:
         door = door - box(-8.0, 8.0, Y_DOOR - 1, Y_B + 3, -1, 34.0)
@@ -143,7 +143,7 @@ for p in PIERS:
     cp = box(p - 8.0, p + 8.0, -11.0, Y_C - 0.1, COL_TOP, COL_TOP + 3.0) + box(p - 7.0, p + 7.0, -10.2, Y_C - 0.1, COL_TOP + 2.99, COL_TOP + 5.4)
     cp = cp - box(p - 7.2, p + 7.2, -11.5, -10.4, COL_TOP + 1.0, COL_TOP + 2.0)
     for dx in (-4.5, 4.5):
-        cp = cp - M.cylinder(2.2, 1.25).translate((p + dx, COL_Y, COL_TOP - 0.1))
+        cp = cp - M.cylinder(2.4, 1.3).translate((p + dx, COL_Y, COL_TOP - 0.1))
     caps.append(cp)
 caps_all = union(caps)
 
@@ -151,7 +151,7 @@ caps_all = union(caps)
 back = prism_xz(rect(-CX, CX, Z_SLOT, Z_TOP_C) + rect(-WX, WX, Z_SLOT, Z_TOP_W), Y_B, Y_BP)
 back = back - box(POCKET[0], POCKET[1], Y_B - 0.1, Y_B + 2.0, POCKET[2], POCKET[3])
 back = back + prism_xz(DC, Y_C - 1.5, Y_B + 0.01) + prism_xz(DW, Y_W - 1.2, Y_B + 0.01)
-boss = box(-7.8, 7.8, 8.0, Y_B + 2.01, 0.2, 33.8) - prism_xz(LAMP.offset(CLR, m3.JoinType.Miter), 7.0, Y_B + 3)
+boss = box(-7.7, 7.7, 8.0, Y_B + 2.01, 0.2, 33.8) - prism_xz(LAMP.offset(CLR, m3.JoinType.Miter), 7.0, Y_B + 3)
 back = back + boss
 
 # ---------------- 4 ROOF (green) ---------------------------------------------------
@@ -204,5 +204,29 @@ if len(sys.argv) > 2:
     d = dict(fac=fac, back=back, gold=gold + caps_all, roof=roof, base=base)
     for k, v in d.items():
         to_tm(v).export(f'{A}/gt_{k}.stl')
+    to_tm(gold).export(f'{A}/gt_doors.stl'); to_tm(caps_all).export(f'{A}/gt_caps.stl')
     for a, b in [('fac', 'back'), ('fac', 'gold'), ('back', 'gold'), ('fac', 'roof'), ('fac', 'base'), ('back', 'base'), ('base', 'gold')]:
         i = d[a] ^ d[b]; print(f'overlap {a}-{b}: {i.volume():.2f} mm3', i.bounding_box() if i.volume() > 0.01 else '')
+
+    # every part must slide home along its own path without touching anything already in place
+    stack = fac + back + gold
+    paths = [('caps down onto columns', caps_all, base, (0, 0, 1)),
+             ('gold plate into back pocket', gold, back, (0, -1, 0)),
+             ('back+gold into facade from behind', back + gold, fac, (0, 1, 0)),
+             ('wall stack down into base groove', stack, base + caps_all, (0, 0, 1)),
+             ('roof slid in from the front', roof, stack + base + caps_all, (0, -1, 0))]
+    for name, mov, fixed, (dx, dy, dz) in paths:
+        worst = max((mov.translate((dx * t, dy * t, dz * t)) ^ fixed).volume() for t in np.arange(0.0, 40.0, 0.25))
+        print(f'path {name:36s} max overlap {worst:.3f} mm3')
+
+# ---------------- fit test (prints in ~15 min): slot + stone + groove, same clearances as the model -------
+st = sector(0, 0, R_IN, R_OUT, 0, 180.0 / N_V)                              # one dark arch stone
+bb = st.bounds()
+st = st.translate((-(bb[0] + bb[2]) / 2, -(bb[1] + bb[3]) / 2))
+ta = box(-20, 20, -12, 12, 0, 6) - M.extrude(st.offset(CLR, m3.JoinType.Miter), 8).translate((-9, 0, -1))
+ta = ta - box(4, 4 + 13.0 + 2 * 0.3, -13, 13, 3.7, 7)                      # base groove (0.3 per side) for a 13 mm wall
+tb = box(-17, -1, -8, 8, 0, 2.0) + M.extrude(st, 6.0).translate((-9, 0, 1.99))
+wall = box(0, 13.0, -10, 10, 0, 12)                                         # 13 mm wall stub, stands in the groove
+save(ta, 'TEST_Fit_A_slot-groove')
+save(tb, 'TEST_Fit_B_stone')
+save(wall, 'TEST_Fit_C_wall-stub')
