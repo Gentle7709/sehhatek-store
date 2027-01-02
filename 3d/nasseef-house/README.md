@@ -14,5 +14,8 @@ Live model, take-apart animation and steps: https://claude.ai/artifact/YPKq6Mn2T
 
 *PrusaSlicer with an approximate AD5X profile: 0.2 mm, 2 walls, 12 % infill, no supports, 4 mm brim on plates 4 and 5.
 
-Test first: print `pieces/brown_1_core_ground.stl` and `pieces/beige_1_walls_ground.stl`; the walls must slide over the core (0.3 mm clearance).
+Test first: `fit-test/` is real slices of the full-size walls, core and roshan (about 38 min, 19 g in two colours).
+The core ring must drop into the wall ring and the roshan piece must slide down the front track. Designed gap 0.3 mm a side
+(0.2 mm at the corners of the door arch and roshan tracks), measured on every mating pair by `fitcheck.py`; not yet printed.
+
 Proportions are judged from photos, not surveyed; the back and left side are guesses.
